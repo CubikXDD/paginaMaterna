@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Materna, demostración académica de evaluación gestacional y modelos de IA.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Materna · Evaluación gestacional</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/bootstrap.min.css">
+  <link rel="stylesheet" href="./assets/materna.css">
+  <script defer src="./assets/datos-modelos.js"></script>
+  <script defer src="./assets/evaluacion.js"></script>
+  <script defer src="./assets/modelos.js"></script>
+  <script defer src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="site-width header-inner">
+      <a class="brand" href="#inicio" aria-label="Materna, inicio">
+        <img src="./assets/favicon.svg" width="42" height="42" alt="">
+        <span>materna<span class="brand-dot">.</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#inicio" data-nav="inicio" aria-current="page">Inicio</a>
+        <a href="#evaluar" data-nav="evaluar">Evaluar caso</a>
+        <a href="#modelos" data-nav="modelos">Modelos de IA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-width main-content" id="contenido" tabindex="-1">
+    <noscript><p class="notice">Activa JavaScript para usar el formulario y consultar los modelos de Materna.</p></noscript>
+    <section id="inicio" data-view>
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Demostración académica</p>
+          <h1 tabindex="-1">Evaluación <em>gestacional</em></h1>
+          <p>Compara valores de laboratorio con los criterios OMS e INMP y consulta cuatro modelos de aprendizaje automático en un mismo caso ficticio.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#evaluar">Evaluar un caso</a>
+            <a class="text-link" href="#modelos">Ver modelos de IA</a>
+          </div>
+        </div>
+        <div class="hero-guide" aria-label="Información disponible en la ficha">
+          <img src="./assets/favicon.svg" width="48" height="48" alt="">
+          <h2>Ficha demostrativa</h2>
+          <dl>
+            <div><dt>Primer control</dt><dd>6 datos para los modelos</dd></div>
+            <div><dt>Laboratorio</dt><dd>Ayunas o TTGO de 75 g</dd></div>
+            <div><dt>Resultados</dt><dd>Comparación e IA</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="notice">Usa datos ficticios. El formulario se procesa en este navegador y se vacía al recargar o cerrar la página.</p>
+    </section>
+
+    <section id="evaluar" data-view hidden>
+      <div class="page-heading">
+        <h1 tabindex="-1">Evaluar un caso</h1>
+        <p>Ingresa datos ficticios. Los campos con asterisco son obligatorios.</p>
+      </div>
+
+      <form id="ficha-form" autocomplete="off" method="post">
+        <fieldset class="card-panel">
+          <legend>Datos generales</legend>
+          <div class="field-grid">
+            <div><label class="form-label" for="fecha_nacimiento">Fecha de nacimiento *</label><input class="form-control" type="date" id="fecha_nacimiento" name="fecha_nacimiento" required aria-describedby="edad-nota"><p class="form-text" id="edad-nota" aria-live="polite">La edad aparece al ingresar la fecha.</p></div>
+            <div><label class="form-label" for="semanas_actuales">Semanas de gestación *</label><input class="form-control" type="number" id="semanas_actuales" name="semanas_actuales" min="1" max="45" inputmode="numeric" required></div>
+            <div><label class="form-label" for="dias_actuales">Días adicionales *</label><input class="form-control" type="number" id="dias_actuales" name="dias_actuales" min="0" max="6" value="0" inputmode="numeric" required></div>
+            <div><label class="form-label" for="diabetes_previa">Diabetes previa</label><select class="form-select" id="diabetes_previa" name="diabetes_previa"><option value="">Sin información</option><option value="0">No</option><option value="1">Sí</option></select></div>
+            <div><label class="form-label" for="numero_embarazos">Número de embarazos</label><input class="form-control" type="number" id="numero_embarazos" name="numero_embarazos" min="1" max="32767" inputmode="numeric" aria-describedby="embarazos-nota"><p class="form-text" id="embarazos-nota">Incluye el embarazo actual.</p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card-panel">
+          <legend>Primer control prenatal</legend>
+          <p class="field-intro">Completa estos datos para consultar las clasificaciones de IA.</p>
+          <div class="field-grid">
+            <div><label class="form-label" for="edad_inicio_embarazo">Edad al inicio del embarazo</label><input class="form-control" type="number" id="edad_inicio_embarazo" name="edad_inicio_embarazo" min="10" max="60" inputmode="numeric"></div>
+            <div><label class="form-label" for="imc_primer_control">IMC del primer control (kg/m²)</label><input class="form-control" type="number" id="imc_primer_control" name="imc_primer_control" min="10" max="80" step="0.01" inputmode="decimal"></div>
+            <div><label class="form-label" for="partos_previos">Partos previos</label><input class="form-control" type="number" id="partos_previos" name="partos_previos" min="0" max="24" inputmode="numeric"></div>
+            <div><label class="form-label" for="cesareas_previas">Cesáreas previas</label><input class="form-control" type="number" id="cesareas_previas" name="cesareas_previas" min="0" max="24" inputmode="numeric"></div>
+            <div><label class="form-label" for="semanas_primer_control">Semanas del primer control</label><input class="form-control" type="number" id="semanas_primer_control" name="semanas_primer_control" min="1" max="45" inputmode="numeric"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card-panel">
+          <legend>Prueba de glucosa</legend>
+          <div class="field-grid">
+            <div><label class="form-label" for="tipo_prueba_glucosa">Tipo de prueba</label><select class="form-select" id="tipo_prueba_glucosa" name="tipo_prueba_glucosa"><option value="">Sin especificar</option><option value="ayunas">Glucosa en ayunas</option><option value="ttgo_75">Tolerancia oral de 75 g (TTGO)</option></select></div>
+            <div><label class="form-label" for="semanas_prueba_glucosa">Semanas al realizar la prueba</label><input class="form-control" type="number" id="semanas_prueba_glucosa" name="semanas_prueba_glucosa" min="1" max="45" inputmode="numeric"></div>
+            <div class="field-wide"><label class="form-label" for="condiciones_prueba_confirmadas">Condiciones de la prueba</label><select class="form-select" id="condiciones_prueba_confirmadas" name="condiciones_prueba_confirmadas" aria-describedby="condiciones-nota"><option value="">Sin confirmar</option><option value="1">Confirmadas</option><option value="0">No se cumplen</option></select><p class="form-text" id="condiciones-nota">Plasma venoso, al menos 8 horas de ayuno y muestra durante este embarazo. Para la TTGO, las muestras deben ser de la misma prueba de 75 g.</p></div>
+            <div><label class="form-label" for="glucosa_ayunas">Glucosa en ayunas (mg/dL)</label><input class="form-control" type="number" id="glucosa_ayunas" name="glucosa_ayunas" min="0.01" max="9999.99" step="0.01" inputmode="decimal"></div>
+            <div data-ttgo hidden><label class="form-label" for="glucosa_1h">Glucosa a la hora (mg/dL)</label><input class="form-control" type="number" id="glucosa_1h" name="glucosa_1h" min="0.01" max="9999.99" step="0.01" inputmode="decimal" disabled></div>
+            <div data-ttgo hidden><label class="form-label" for="glucosa_2h">Glucosa a las dos horas (mg/dL)</label><input class="form-control" type="number" id="glucosa_2h" name="glucosa_2h" min="0.01" max="9999.99" step="0.01" inputmode="decimal" disabled></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card-panel">
+          <legend>Diagnóstico médico conocido</legend>
+          <div class="field-grid">
+            <div><label class="form-label" for="diabetes_gestacional_confirmada">Diabetes gestacional diagnosticada</label><select class="form-select" id="diabetes_gestacional_confirmada" name="diabetes_gestacional_confirmada" aria-describedby="diagnostico-nota"><option value="">Sin información</option><option value="0">No</option><option value="1">Sí</option></select><p class="form-text" id="diagnostico-nota">Dato de referencia opcional, separado de las evaluaciones.</p></div>
+          </div>
+        </fieldset>
+        <div class="actions form-actions">
+          <button class="btn btn-primary" type="submit" disabled>Ver resultado</button>
+          <button class="btn btn-outline-secondary" type="reset">Limpiar datos</button>
+        </div>
+      </form>
+
+      <div id="ficha-resultado" hidden>
+        <div class="actions result-actions no-print">
+          <button class="btn btn-primary" type="button" id="editar-caso">Editar datos</button>
+          <button class="btn btn-outline-secondary" type="button" data-print>Imprimir ficha</button>
+          <button class="btn btn-outline-secondary" type="button" id="nuevo-caso">Evaluar otro caso</button>
+        </div>
+        <div id="resultado-lab" class="card-panel lab-result">
+          <p class="eyebrow">Resultado demostrativo · Laboratorio</p>
+          <h2 id="lab-titulo" tabindex="-1"></h2>
+          <p id="lab-explicacion"></p>
+          <ul id="lab-hallazgos"></ul>
+          <div id="lab-faltantes" hidden><h3>Datos pendientes</h3><ul></ul></div>
+          <p class="result-limite">Comparación educativa sin validación clínica para confirmar o descartar diabetes.</p>
+          <p class="result-fuentes"><span id="lab-version"></span> · <a href="https://www.who.int/tools/elena/interventions/assessment-methods-pregnancy" target="_blank" rel="noopener noreferrer">OMS</a> · <a href="https://www.inmp.gob.pe/uploads/RD_N%C2%B0_230-2023-DG-INMP-MINSA.pdf" target="_blank" rel="noopener noreferrer">INMP</a></p>
+        </div>
+        <section class="card-panel" aria-labelledby="ia-titulo">
+          <p class="eyebrow">Resultado demostrativo · IA</p>
+          <h2 id="ia-titulo">Cuatro modelos de Londres</h2>
+          <p id="ia-explicacion"></p>
+          <ul id="ia-faltantes" hidden></ul>
+          <div id="ia-clases" hidden>
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Clasificaciones de los cuatro modelos">
+              <table class="table materna-table"><thead><tr><th scope="col">Modelo</th><th scope="col">Etiqueta del estudio</th><th scope="col">Puntaje (corte 0)</th></tr></thead><tbody id="ia-predicciones"></tbody></table>
+            </div>
+            <details><summary>Entradas y versión de los modelos</summary><dl id="ia-entradas" class="case-facts"></dl><p id="ia-version" class="muted"></p><ul id="ia-huellas" class="model-hashes"></ul></details>
+          </div>
+          <p class="result-limite">Clasificaciones experimentales sin validación clínica. Los puntajes son márgenes internos de cada modelo.</p>
+        </section>
+        <section class="card-panel" aria-labelledby="datos-titulo">
+          <h2 id="datos-titulo">Datos de la ficha</h2>
+          <dl id="resumen-caso" class="case-facts"></dl>
+        </section>
+      </div>
+    </section>
+
+    <section id="modelos" data-view hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Evaluación académica</p>
+        <h1 tabindex="-1">Modelos de IA</h1>
+        <p>Regresión logística, árbol de decisión, SVM y Random Forest, evaluados en tres cohortes independientes.</p>
+      </div>
+      <p class="notice">Solo los cuatro modelos de Londres se aplican a las fichas. Las métricas describen experimentos y carecen de validación clínica para esta aplicación.</p>
+      <div id="informes-modelos"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="site-width">Materna · Uso educativo con datos ficticios</div></footer>
+</body>
+</html>

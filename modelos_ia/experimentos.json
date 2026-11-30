@@ -1,0 +1,3378 @@
+{
+  "ejecucion": "multifuente-v2-20261108183654",
+  "entrenado_en": "2026-11-08T18:36:54.639026+00:00",
+  "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+  "fuentes": [
+    {
+      "archivo": "ANZICS-APD-Data-Dictionary.pdf",
+      "sha256": "2e0a92a470a2f598b563bf831ace874cc824520c000fff2422ed38236a56ea0b",
+      "bytes": 2402679,
+      "uso": "Diccionario ANZICS-APD de UCI, consultado; no contiene cohorte de gestantes para entrenar."
+    },
+    {
+      "archivo": "GDM Dataset.xlsx",
+      "sha256": "adae6a5c897e439b504fd24c0975c03f6c184a608f8ac1676daba2c5686d33a5",
+      "bytes": 5406451,
+      "uso": "Cohorte GDM independiente; ver auditoría y columnas incluidas/excluidas."
+    },
+    {
+      "archivo": "Gestational Diabetic Dat Set.xlsx",
+      "sha256": "219dc849729d5d709289ce7bb3035f217b1b8380a2e9cec76d3b48facf50f3ec",
+      "bytes": 252326,
+      "uso": "Cohorte GDM independiente; ver auditoría y columnas incluidas/excluidas."
+    },
+    {
+      "archivo": "Hyperglycaemia in pregnancy (HIP) (20-49 y) - Prevalence of gestational diabetes mellitus (GDM), % Indicator Table Export.xlsx",
+      "sha256": "b794bebbb5b3e73e042625fe5191667ffa6a433c4211590335bac7e155e7bbf5",
+      "bytes": 5538,
+      "uso": "Tabla agregada de prevalencia/proyecciones; contexto, sin registros individuales etiquetados."
+    },
+    {
+      "archivo": "visceral_fat.csv",
+      "sha256": "2ffeff87063bb8bf4c46c7d1c16cf670d183e3873979cc38db3a9a8e958055c0",
+      "bytes": 7945,
+      "uso": "Cohorte GDM independiente; ver auditoría y columnas incluidas/excluidas."
+    },
+    {
+      "archivo": "wids-datathon-2021-diabetes-detection (1).ipynb",
+      "sha256": "eca1817a11dedb5a2782566a41c8320a3c94db73966392ec1d66f8d46dcc3bbb",
+      "bytes": 3075794,
+      "uso": "Referencia de técnicas; objetivo UCI diabetes_mellitus diferente. No ejecutado ni usado como cohorte.",
+      "celdas": 78
+    },
+    {
+      "archivo": "wids-datathon-2021-diabetes-detection.ipynb",
+      "sha256": "eca1817a11dedb5a2782566a41c8320a3c94db73966392ec1d66f8d46dcc3bbb",
+      "bytes": 3075794,
+      "duplicado_de": "wids-datathon-2021-diabetes-detection (1).ipynb",
+      "uso": "Referencia de técnicas; objetivo UCI diabetes_mellitus diferente. No ejecutado ni usado como cohorte.",
+      "celdas": 78
+    }
+  ],
+  "cohortes": [
+    {
+      "id": "londres",
+      "cohorte": {
+        "archivo": "GDM Dataset.xlsx",
+        "sha256": "adae6a5c897e439b504fd24c0975c03f6c184a608f8ac1676daba2c5686d33a5",
+        "filas_originales": 23490,
+        "filas_utilizadas": 23490,
+        "positivos": 1854,
+        "exclusiones": {},
+        "faltantes_tras_validar": {
+          "edad_inicio_embarazo": 0,
+          "imc_primer_control": 0,
+          "numero_embarazos": 69,
+          "partos_previos": 255,
+          "cesareas_previas": 594,
+          "semanas_primer_control": 2167
+        },
+        "perfiles_distintos": 21481,
+        "columnas": {
+          "UID": "Identificador: nunca predictor",
+          "Index of Multiple Deprivation Rank": "Índice territorial británico; no transferible por asumir equivalencia",
+          "IMD Decile": "Privación territorial británica sin equivalente en la captura local",
+          "AgeAtStartOfSpell": "predictor",
+          "WeightMeasured": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "Height": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "Body Mass Index at Booking": "predictor",
+          "Obese?": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "Ethnicity": "Códigos de 13 categorías sin correspondencia validada con la captura web blanca/no blanca",
+          "Risk Factors": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "AntenatalMedicalFactors": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "PreviousObstetricHistory": "Texto heterogéneo, sin codificación basal verificable para la web",
+          "Parity": "predictor",
+          "Gravida": "predictor",
+          "Glucoselevelblood": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "GlucoseToleranceTest": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Glucoselevel0minblood": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Glucoselevel120minblood": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Gestational Diabetes": "Etiqueta del estudio: nunca predictor",
+          "FolicAcidDose": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "SystolicBloodPressureCuff": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "Diastolic Blood Pressure": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "VitaminDlevelblood": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "O_Thyroidfunctionblood": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "Delivery_Outcome": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "OnsetofLabourMethod": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Contraction frequency prior to delivery": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "PrimaryIndicationforCaesarean": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "Category Caesarean Section": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Perineal care": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "EstimatedTotalBloodLoss": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Gestation": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "Severely Premature?": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Gestation (Days)": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Gestation at booking (Weeks)": "predictor",
+          "No_Of_previous_Csections": "predictor",
+          "BabyBirthWeight": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Presence of meconium": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "BW Centile": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Shoulder Dystocia": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "SCBU admission (Yes/NO)": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "LOS mother after delivery": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Sex": "Excluida: tiempo, definición o transferibilidad no verificables; no asumir predictor basal.",
+          "Still_Birth": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "TotalApgarScoreat1minutes": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "APGAR_Score_5": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "TotalApgarScoreat10minutes": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta",
+          "Maternity_Month": "Diagnóstico/glucosa o desenlace del parto: posible fuga temporal o de etiqueta"
+        },
+        "limitaciones": [
+          "Cohorte de Londres; no validación externa ni clínica de Materna.",
+          "La reserva v1 ya fue consultada: se informa como seguimiento histórico, no como prueba independiente nueva.",
+          "UID identifica episodios, no madres entre embarazos; la agrupación no garantiza independencia por persona.",
+          "No se puede reconstruir diabetes previa con certeza en toda la cohorte.",
+          "Etiqueta del estudio y criterios OMS/INMP de la página son protocolos distintos."
+        ],
+        "fuente": "https://doi.org/10.6084/m9.figshare.21806472",
+        "estudio": "https://doi.org/10.1186/s12889-023-17261-8"
+      },
+      "protocolo": {
+        "version": "multifuente-v2",
+        "semilla": 42,
+        "seleccion": "Average precision en validación interna de desarrollo; mismo protocolo para los cuatro algoritmos.",
+        "validacion": "3 particiones externas y 3 internas StratifiedGroupKFold: validación cruzada anidada.",
+        "agrupacion": "Londres: perfil de las cuatro entradas originales, conservando reserva v1; otras cohortes: perfil de todos los predictores, sin etiqueta ni ID.",
+        "preprocesado": "Imputación mediana con indicador de ausencia y escalado, ambos ajustados exclusivamente dentro de cada fit.",
+        "umbrales": "Predicción por umbral predeterminado del estimador; no se optimiza con prueba ni OOF externo.",
+        "desbalance": "Pesos balanced para regresión, árbol y SVM; balanced_subsample para bosque. Sin SMOTE.",
+        "londres": "Reserva histórica v1 reconstruida y excluida de todo ajuste; seguimiento no independiente. CV anidada solo en desarrollo.",
+        "india": "Reserva nueva por grupos (~20%), excluida de todo ajuste. CV anidada en desarrollo; prueba una vez tras congelar búsqueda.",
+        "physionet": "Sin reserva pequeña adicional; CV anidada OOF. Artefactos finales ajustados con toda la cohorte elegible, sin presentar su resustitución como validación.",
+        "intervalos": "Percentiles 2.5/97.5 de 300 bootstrap por grupos de predicciones de evaluación; condicionales a partición/ajuste, sin validación externa.",
+        "recursos": "Un proceso, un hilo científico, n_jobs=1; sin servidor web ni entrenamiento en peticiones.",
+        "grillas": {
+          "regresion_logistica": {
+            "modelo__C": [
+              0.1,
+              1.0,
+              10.0
+            ]
+          },
+          "arbol_decision": {
+            "modelo__max_depth": [
+              3,
+              6
+            ],
+            "modelo__min_samples_leaf": [
+              10,
+              30
+            ]
+          },
+          "svm": {
+            "modelo__C": [
+              0.1,
+              1.0,
+              10.0
+            ]
+          },
+          "random_forest": {
+            "modelo__max_depth": [
+              6,
+              null
+            ],
+            "modelo__min_samples_leaf": [
+              5,
+              20
+            ]
+          }
+        },
+        "sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+        "desarrollo": 18856,
+        "prueba_reservada": 4634,
+        "positivos_desarrollo": 1488,
+        "positivos_prueba": 366,
+        "tipo_evaluacion": "Seguimiento de reserva histórica v1 (ya consultada)",
+        "solapamiento_perfiles": 0,
+        "huella_particion": "05cae897b4db036b1a3a96450a4427fb9502ec9e4eaa923615a52079f5ae70e3"
+      },
+      "caracteristicas": [
+        {
+          "clave": "edad_inicio_embarazo",
+          "etiqueta": "Edad al inicio del embarazo",
+          "columna_fuente": "AgeAtStartOfSpell",
+          "minimo": 14.0,
+          "maximo": 53.0
+        },
+        {
+          "clave": "imc_primer_control",
+          "etiqueta": "IMC del primer control",
+          "columna_fuente": "Body Mass Index at Booking",
+          "minimo": 14.19,
+          "maximo": 69.51
+        },
+        {
+          "clave": "numero_embarazos",
+          "etiqueta": "Número de embarazos",
+          "columna_fuente": "Gravida",
+          "minimo": 1.0,
+          "maximo": 17.0
+        },
+        {
+          "clave": "partos_previos",
+          "etiqueta": "Partos previos",
+          "columna_fuente": "Parity",
+          "minimo": 0.0,
+          "maximo": 11.0
+        },
+        {
+          "clave": "cesareas_previas",
+          "etiqueta": "Cesáreas previas",
+          "columna_fuente": "No_Of_previous_Csections",
+          "minimo": 0.0,
+          "maximo": 4.0
+        },
+        {
+          "clave": "semanas_primer_control",
+          "etiqueta": "Semanas del primer control",
+          "columna_fuente": "Gestation at booking (Weeks)",
+          "minimo": 2.0,
+          "maximo": 41.0
+        }
+      ],
+      "modelos": [
+        {
+          "id": "regresion_logistica",
+          "nombre": "Regresión logística",
+          "archivo": "regresion_logistica.joblib",
+          "sha256": "9f5041a13073aebc76b27d2366de3dc4ec9dffcdb6e044f4b44f26c6d121c1f1",
+          "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+          "parametros": {
+            "modelo__C": 0.1
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__C": 1.0
+            },
+            {
+              "modelo__C": 0.1
+            },
+            {
+              "modelo__C": 10.0
+            }
+          ],
+          "seleccion_ap_interna": 0.1399713298600309,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__C": 0.1
+              },
+              "media_ap": 0.1399713298600309,
+              "desviacion_ap": 0.008000317004428967
+            },
+            {
+              "parametros": {
+                "modelo__C": 1.0
+              },
+              "media_ap": 0.1399619001787513,
+              "desviacion_ap": 0.007971289580958633
+            },
+            {
+              "parametros": {
+                "modelo__C": 10.0
+              },
+              "media_ap": 0.13995971313151953,
+              "desviacion_ap": 0.007970777828905947
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.6144992264339953,
+              "desviacion": 0.008894155050151667
+            },
+            "exactitud_balanceada": {
+              "media": 0.6143841403079311,
+              "desviacion": 0.013455035375857637
+            },
+            "sensibilidad": {
+              "media": 0.614247311827957,
+              "desviacion": 0.024765491629957368
+            },
+            "especificidad": {
+              "media": 0.6145209687879053,
+              "desviacion": 0.00930975081030224
+            },
+            "precision": {
+              "media": 0.1201575856164956,
+              "desviacion": 0.0049983734687818185
+            },
+            "f1": {
+              "media": 0.20098395672143754,
+              "desviacion": 0.008172473954822757
+            },
+            "roc_auc": {
+              "media": 0.6566626372188139,
+              "desviacion": 0.01138699237209783
+            },
+            "pr_auc_ap": {
+              "media": 0.14038807158910263,
+              "desviacion": 0.0062520193852778705
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.6170855870187719,
+              "exactitud_balanceada": 0.6317643044180734,
+              "sensibilidad": 0.6491935483870968,
+              "especificidad": 0.6143350604490501,
+              "precision": 0.12602739726027398,
+              "f1": 0.2110783349721403,
+              "roc_auc": 0.6684068402139395,
+              "pr_auc_ap": 0.13533984535968405,
+              "matriz_confusion": [
+                [
+                  3557,
+                  2233
+                ],
+                [
+                  174,
+                  322
+                ]
+              ],
+              "n": 6286,
+              "positivos": 496
+            },
+            {
+              "exactitud": 0.6238663484486874,
+              "exactitud_balanceada": 0.6124025891707855,
+              "sensibilidad": 0.5987903225806451,
+              "especificidad": 0.6260148557609259,
+              "precision": 0.1206336311941511,
+              "f1": 0.20081135902636918,
+              "roc_auc": 0.6603325829298057,
+              "pr_auc_ap": 0.1491985332896997,
+              "matriz_confusion": [
+                [
+                  3624,
+                  2165
+                ],
+                [
+                  199,
+                  297
+                ]
+              ],
+              "n": 6285,
+              "positivos": 496
+            },
+            {
+              "exactitud": 0.6025457438345266,
+              "exactitud_balanceada": 0.5989855273349345,
+              "sensibilidad": 0.594758064516129,
+              "especificidad": 0.6032129901537399,
+              "precision": 0.11381172839506173,
+              "f1": 0.19106217616580312,
+              "roc_auc": 0.6412484885126966,
+              "pr_auc_ap": 0.1366258361179242,
+              "matriz_confusion": [
+                [
+                  3492,
+                  2297
+                ],
+                [
+                  201,
+                  295
+                ]
+              ],
+              "n": 6285,
+              "positivos": 496
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.6144993635977938,
+            "exactitud_balanceada": 0.6143841349558947,
+            "sensibilidad": 0.614247311827957,
+            "especificidad": 0.6145209580838323,
+            "precision": 0.12012090944933632,
+            "f1": 0.20094536660437506,
+            "roc_auc": 0.6563088347188997,
+            "pr_auc_ap": 0.13873742437401806,
+            "matriz_confusion": [
+              [
+                10673,
+                6695
+              ],
+              [
+                574,
+                914
+              ]
+            ],
+            "n": 18856,
+            "positivos": 1488
+          },
+          "prueba": {
+            "exactitud": 0.6104876996115667,
+            "exactitud_balanceada": 0.6149359062997731,
+            "sensibilidad": 0.6202185792349727,
+            "especificidad": 0.6096532333645736,
+            "precision": 0.11991547807712626,
+            "f1": 0.20097388224878265,
+            "roc_auc": 0.6585758932915432,
+            "pr_auc_ap": 0.13197065450701714,
+            "matriz_confusion": [
+              [
+                2602,
+                1666
+              ],
+              [
+                139,
+                227
+              ]
+            ],
+            "n": 4634,
+            "positivos": 366
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.6351845651106983,
+              0.6875061072737282
+            ],
+            "pr_auc_ap": [
+              0.11590523734845778,
+              0.15515385324171385
+            ],
+            "sensibilidad": [
+              0.5761740222404751,
+              0.6649732620320854
+            ],
+            "especificidad": [
+              0.5949436494591017,
+              0.6234187066397028
+            ]
+          },
+          "segundos": 14.69
+        },
+        {
+          "id": "arbol_decision",
+          "nombre": "Árbol de decisión",
+          "archivo": "arbol_decision.joblib",
+          "sha256": "5fdeb830ceab0570c36fcec4e623544ffd56cc9e364b0274c80f3d00d5a9e383",
+          "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+          "parametros": {
+            "modelo__max_depth": 6,
+            "modelo__min_samples_leaf": 30
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 30
+            },
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 30
+            },
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 30
+            }
+          ],
+          "seleccion_ap_interna": 0.12005957520013955,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__max_depth": 3,
+                "modelo__min_samples_leaf": 10
+              },
+              "media_ap": 0.10832824618734677,
+              "desviacion_ap": 0.0012253810181614244
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 3,
+                "modelo__min_samples_leaf": 30
+              },
+              "media_ap": 0.10833040302817361,
+              "desviacion_ap": 0.001225482739187036
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 10
+              },
+              "media_ap": 0.11793127112474015,
+              "desviacion_ap": 0.0027263940013707282
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 30
+              },
+              "media_ap": 0.12005957520013955,
+              "desviacion_ap": 0.005211739264698353
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.609091790396307,
+              "desviacion": 0.030030132068864367
+            },
+            "exactitud_balanceada": {
+              "media": 0.6003885382796857,
+              "desviacion": 0.0048623048272377675
+            },
+            "sensibilidad": {
+              "media": 0.5900537634408601,
+              "desviacion": 0.04613172661755515
+            },
+            "especificidad": {
+              "media": 0.6107233131185114,
+              "desviacion": 0.03655159006522736
+            },
+            "precision": {
+              "media": 0.11509103184153058,
+              "desviacion": 0.0017300497184621062
+            },
+            "f1": {
+              "media": 0.19238313170788066,
+              "desviacion": 0.000555406274663326
+            },
+            "roc_auc": {
+              "media": 0.6401737197431583,
+              "desviacion": 0.0042514300981274355
+            },
+            "pr_auc_ap": {
+              "media": 0.12637810526687274,
+              "desviacion": 0.0027641004231546257
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.5742920776328349,
+              "exactitud_balanceada": 0.6066911805671624,
+              "sensibilidad": 0.6451612903225806,
+              "especificidad": 0.5682210708117443,
+              "precision": 0.11347517730496454,
+              "f1": 0.19300361881785283,
+              "roc_auc": 0.6423237366984234,
+              "pr_auc_ap": 0.13007323252339895,
+              "matriz_confusion": [
+                [
+                  3290,
+                  2500
+                ],
+                [
+                  176,
+                  320
+                ]
+              ],
+              "n": 6286,
+              "positivos": 496
+            },
+            {
+              "exactitud": 0.6475735879077168,
+              "exactitud_balanceada": 0.5948559280949965,
+              "sensibilidad": 0.532258064516129,
+              "especificidad": 0.6574537916738642,
+              "precision": 0.11748998664886515,
+              "f1": 0.19248997448049582,
+              "roc_auc": 0.6439613296073198,
+              "pr_auc_ap": 0.125635033667772,
+              "matriz_confusion": [
+                [
+                  3806,
+                  1983
+                ],
+                [
+                  232,
+                  264
+                ]
+              ],
+              "n": 6285,
+              "positivos": 496
+            },
+            {
+              "exactitud": 0.6054097056483692,
+              "exactitud_balanceada": 0.5996185061768984,
+              "sensibilidad": 0.592741935483871,
+              "especificidad": 0.6064950768699258,
+              "precision": 0.11430793157076205,
+              "f1": 0.19165580182529335,
+              "roc_auc": 0.634236092923732,
+              "pr_auc_ap": 0.12342604960944727,
+              "matriz_confusion": [
+                [
+                  3511,
+                  2278
+                ],
+                [
+                  202,
+                  294
+                ]
+              ],
+              "n": 6285,
+              "positivos": 496
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.6090899448451421,
+            "exactitud_balanceada": 0.6003873147006236,
+            "sensibilidad": 0.5900537634408602,
+            "especificidad": 0.6107208659603869,
+            "precision": 0.11493651001439979,
+            "f1": 0.19239618713706585,
+            "roc_auc": 0.6378557826963938,
+            "pr_auc_ap": 0.1263274648565194,
+            "matriz_confusion": [
+              [
+                10607,
+                6761
+              ],
+              [
+                610,
+                878
+              ]
+            ],
+            "n": 18856,
+            "positivos": 1488
+          },
+          "prueba": {
+            "exactitud": 0.5599913681484678,
+            "exactitud_balanceada": 0.6050081685538843,
+            "sensibilidad": 0.6584699453551912,
+            "especificidad": 0.5515463917525774,
+            "precision": 0.11183294663573086,
+            "f1": 0.19119397064656882,
+            "roc_auc": 0.6336739671516587,
+            "pr_auc_ap": 0.1226778178384212,
+            "matriz_confusion": [
+              [
+                2354,
+                1914
+              ],
+              [
+                125,
+                241
+              ]
+            ],
+            "n": 4634,
+            "positivos": 366
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.6075378989007474,
+              0.6636781349003164
+            ],
+            "pr_auc_ap": [
+              0.1082732978401325,
+              0.13993820467523335
+            ],
+            "sensibilidad": [
+              0.615275171982489,
+              0.7113071895424837
+            ],
+            "especificidad": [
+              0.5370092765129364,
+              0.5681247036977859
+            ]
+          },
+          "segundos": 11.44
+        },
+        {
+          "id": "svm",
+          "nombre": "SVM",
+          "archivo": "svm.joblib",
+          "sha256": "42877c5bd3ae3253df3e204643c956a1504cdf665c89b0452ccac32572eb5c8b",
+          "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+          "parametros": {
+            "modelo__C": 0.1
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__C": 0.1
+            },
+            {
+              "modelo__C": 0.1
+            },
+            {
+              "modelo__C": 0.1
+            }
+          ],
+          "seleccion_ap_interna": 0.1309588303689528,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__C": 0.1
+              },
+              "media_ap": 0.1309588303689528,
+              "desviacion_ap": 0.0028871946269448667
+            },
+            {
+              "parametros": {
+                "modelo__C": 1.0
+              },
+              "media_ap": 0.12704185672737545,
+              "desviacion_ap": 0.0066326313013915185
+            },
+            {
+              "parametros": {
+                "modelo__C": 10.0
+              },
+              "media_ap": 0.11959747149360256,
+              "desviacion_ap": 0.007114744497665934
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.6098324934508231,
+              "desviacion": 0.02996339501381151
+            },
+            "exactitud_balanceada": {
+              "media": 0.6035555840979716,
+              "desviacion": 0.014822924861939294
+            },
+            "sensibilidad": {
+              "media": 0.5961021505376344,
+              "desviacion": 0.028000896043010315
+            },
+            "especificidad": {
+              "media": 0.6110090176583087,
+              "desviacion": 0.033796868005600424
+            },
+            "precision": {
+              "media": 0.11653321474118851,
+              "desviacion": 0.0071824369030633085
+            },
+            "f1": {
+              "media": 0.1947799480088405,
+              "desviacion": 0.010092394000887801
+            },
+            "roc_auc": {
+              "media": 0.6459612033510986,
+              "desviacion": 0.010664143433853801
+            },
+            "pr_auc_ap": {
+              "media": 0.12780908938907878,
+              "desviacion": 0.0024991332994076304
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.6083359847279669,
+              "exactitud_balanceada": 0.6187193576243802,
+              "sensibilidad": 0.6310483870967742,
+              "especificidad": 0.6063903281519862,
+              "precision": 0.12075617283950617,
+              "f1": 0.202720207253886,
+              "roc_auc": 0.6573055950192213,
+              "pr_auc_ap": 0.13093768723544755,
+              "matriz_confusion": [
+                [
+                  3511,
+                  2279
+                ],
+                [
+                  183,
+                  313
+                ]
+              ],
+              "n": 6286,
+              "positivos": 496
+            },
+            {
+              "exactitud": 0.6472553699284009,
+              "exactitud_balanceada": 0.6085085938849542,
+              "sensibilidad": 0.5625,
+              "especificidad": 0.6545171877699084,
+              "precision": 0.12242211496270294,
+              "f1": 0.20108108108108108,
+              "roc_auc": 0.6488950818849988,
+              "pr_auc_ap": 0.12766866107416075,
+              "matriz_confusion": [
+                [
+                  3789,
+                  2000
+                ],
+                [
+                  217,
+                  279
+                ]
+              ],
+              "n": 6285,
+              "positivos": 496
+            },
+            {
+              "exactitud": 0.5739061256961018,
+              "exactitud_balanceada": 0.5834388007845803,
+              "sensibilidad": 0.594758064516129,
+              "especificidad": 0.5721195370530316,
+              "precision": 0.10642135642135642,
+              "f1": 0.18053855569155447,
+              "roc_auc": 0.6316829331490759,
+              "pr_auc_ap": 0.1248209198576281,
+              "matriz_confusion": [
+                [
+                  3312,
+                  2477
+                ],
+                [
+                  201,
+                  295
+                ]
+              ],
+              "n": 6285,
+              "positivos": 496
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.6098324140857022,
+            "exactitud_balanceada": 0.6035554511324746,
+            "sensibilidad": 0.5961021505376344,
+            "especificidad": 0.6110087517273146,
+            "precision": 0.11605390553447599,
+            "f1": 0.19428321103931662,
+            "roc_auc": 0.6451101557740598,
+            "pr_auc_ap": 0.1267385419305344,
+            "matriz_confusion": [
+              [
+                10612,
+                6756
+              ],
+              [
+                601,
+                887
+              ]
+            ],
+            "n": 18856,
+            "positivos": 1488
+          },
+          "prueba": {
+            "exactitud": 0.6165299956840742,
+            "exactitud_balanceada": 0.6144692232447853,
+            "sensibilidad": 0.6120218579234973,
+            "especificidad": 0.6169165885660731,
+            "precision": 0.12049488972565896,
+            "f1": 0.20134831460674157,
+            "roc_auc": 0.6621794034651056,
+            "pr_auc_ap": 0.13500889148657294,
+            "matriz_confusion": [
+              [
+                2633,
+                1635
+              ],
+              [
+                142,
+                224
+              ]
+            ],
+            "n": 4634,
+            "positivos": 366
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.6359718626652555,
+              0.692976849998059
+            ],
+            "pr_auc_ap": [
+              0.11790742404124721,
+              0.1603895541164629
+            ],
+            "sensibilidad": [
+              0.5663435754189945,
+              0.6645599601096983
+            ],
+            "especificidad": [
+              0.6016764788615868,
+              0.6326811990882734
+            ]
+          },
+          "segundos": 359.06
+        },
+        {
+          "id": "random_forest",
+          "nombre": "Random Forest",
+          "archivo": "random_forest.joblib",
+          "sha256": "a79e3558db9e354958468f780056b2d97c2ae1d29c31c1bba38c9441e46c2048",
+          "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+          "parametros": {
+            "modelo__max_depth": 6,
+            "modelo__min_samples_leaf": 20
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 5
+            },
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 20
+            },
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 20
+            }
+          ],
+          "seleccion_ap_interna": 0.13934265632325357,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 5
+              },
+              "media_ap": 0.1373128695230532,
+              "desviacion_ap": 0.004682890906498306
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 20
+              },
+              "media_ap": 0.13934265632325357,
+              "desviacion_ap": 0.00791680377266554
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": null,
+                "modelo__min_samples_leaf": 5
+              },
+              "media_ap": 0.12323661326130275,
+              "desviacion_ap": 0.004525834728768356
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": null,
+                "modelo__min_samples_leaf": 20
+              },
+              "media_ap": 0.13293826751025736,
+              "desviacion_ap": 0.004915033091758507
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.6575631316678778,
+              "desviacion": 0.008360118387348046
+            },
+            "exactitud_balanceada": {
+              "media": 0.6141038938866548,
+              "desviacion": 0.002728927445629674
+            },
+            "sensibilidad": {
+              "media": 0.5625,
+              "desviacion": 0.01570338903971496
+            },
+            "especificidad": {
+              "media": 0.6657077877733095,
+              "desviacion": 0.010413745385999212
+            },
+            "precision": {
+              "media": 0.12600870605065453,
+              "desviacion": 0.0004920187651779304
+            },
+            "f1": {
+              "media": 0.205864820245938,
+              "desviacion": 0.0007811452265650503
+            },
+            "roc_auc": {
+              "media": 0.6547279071646904,
+              "desviacion": 0.0039064264760584125
+            },
+            "pr_auc_ap": {
+              "media": 0.13653096914078364,
+              "desviacion": 0.0029643507428599213
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.647152402163538,
+              "exactitud_balanceada": 0.6167474511114825,
+              "sensibilidad": 0.5806451612903226,
+              "especificidad": 0.6528497409326425,
+              "precision": 0.12532637075718014,
+              "f1": 0.20615604867573373,
+              "roc_auc": 0.6599927224357903,
+              "pr_auc_ap": 0.13508366962381776,
+              "matriz_confusion": [
+                [
+                  3780,
+                  2010
+                ],
+                [
+                  208,
+                  288
+                ]
+              ],
+              "n": 6286,
+              "positivos": 496
+            },
+            {
+              "exactitud": 0.6676213206046142,
+              "exactitud_balanceada": 0.610347105745602,
+              "sensibilidad": 0.5423387096774194,
+              "especificidad": 0.6783555018137848,
+              "precision": 0.12623181604880337,
+              "f1": 0.20479634564141608,
+              "roc_auc": 0.6535451690915475,
+              "pr_auc_ap": 0.13384726566380886,
+              "matriz_confusion": [
+                [
+                  3927,
+                  1862
+                ],
+                [
+                  227,
+                  269
+                ]
+              ],
+              "n": 6285,
+              "positivos": 496
+            },
+            {
+              "exactitud": 0.6579156722354813,
+              "exactitud_balanceada": 0.6152171248028797,
+              "sensibilidad": 0.5645161290322581,
+              "especificidad": 0.6659181205735014,
+              "precision": 0.12646793134598014,
+              "f1": 0.2066420664206642,
+              "roc_auc": 0.6506458299667333,
+              "pr_auc_ap": 0.14066197213472426,
+              "matriz_confusion": [
+                [
+                  3855,
+                  1934
+                ],
+                [
+                  216,
+                  280
+                ]
+              ],
+              "n": 6285,
+              "positivos": 496
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.6575625795502757,
+            "exactitud_balanceada": 0.6141035237217871,
+            "sensibilidad": 0.5625,
+            "especificidad": 0.6657070474435743,
+            "precision": 0.12599729038085203,
+            "f1": 0.20587873570286558,
+            "roc_auc": 0.6538776316783307,
+            "pr_auc_ap": 0.13486146968380525,
+            "matriz_confusion": [
+              [
+                11562,
+                5806
+              ],
+              [
+                651,
+                837
+              ]
+            ],
+            "n": 18856,
+            "positivos": 1488
+          },
+          "prueba": {
+            "exactitud": 0.648036253776435,
+            "exactitud_balanceada": 0.6165856212966234,
+            "sensibilidad": 0.5792349726775956,
+            "especificidad": 0.6539362699156513,
+            "precision": 0.12551805802249852,
+            "f1": 0.20632603406326033,
+            "roc_auc": 0.6570231638678486,
+            "pr_auc_ap": 0.1335713247715859,
+            "matriz_confusion": [
+              [
+                2791,
+                1477
+              ],
+              [
+                154,
+                212
+              ]
+            ],
+            "n": 4634,
+            "positivos": 366
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.6325178257053725,
+              0.6861082624767952
+            ],
+            "pr_auc_ap": [
+              0.11724287051785959,
+              0.15668835743120077
+            ],
+            "sensibilidad": [
+              0.5340466101694915,
+              0.6289527201912885
+            ],
+            "especificidad": [
+              0.63922712023203,
+              0.6697071825080017
+            ]
+          },
+          "segundos": 93.03
+        }
+      ],
+      "referencia": {
+        "id": "referencia",
+        "nombre": "Referencia mayoritaria",
+        "prueba": {
+          "exactitud": 0.9210185584807942,
+          "exactitud_balanceada": 0.5,
+          "sensibilidad": 0.0,
+          "especificidad": 1.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "pr_auc_ap": 0.07898144151920587,
+          "matriz_confusion": [
+            [
+              4268,
+              0
+            ],
+            [
+              366,
+              0
+            ]
+          ],
+          "n": 4634,
+          "positivos": 366
+        }
+      }
+    },
+    {
+      "id": "india",
+      "cohorte": {
+        "archivo": "Gestational Diabetic Dat Set.xlsx",
+        "sha256": "219dc849729d5d709289ce7bb3035f217b1b8380a2e9cec76d3b48facf50f3ec",
+        "filas_originales": 3525,
+        "filas_utilizadas": 3525,
+        "positivos": 1372,
+        "exclusiones": {},
+        "faltantes_tras_validar": {
+          "edad": 0,
+          "embarazos": 0,
+          "antecedente_familiar": 0,
+          "sop": 0,
+          "diastolica": 0,
+          "hemoglobina": 0,
+          "sedentarismo": 0
+        },
+        "perfiles_distintos": 3001,
+        "columnas": {
+          "Case Number": "Identificador",
+          "Age": "predictor",
+          "No of Pregnancy": "predictor",
+          "Gestation in previous Pregnancy": "Codificación 0/1/2 ambigua, sin diccionario verificable",
+          "BMI": "Retirada del perfil corregido por patrón de ausencia asociado a etiqueta; no imputar ni generar indicadores.",
+          "HDL": "Retirada del perfil corregido por patrón de ausencia asociado a etiqueta; no imputar ni generar indicadores.",
+          "Family History": "predictor",
+          "unexplained prenetal loss": "No se puede verificar si corresponde a antecedente o a este embarazo",
+          "Large Child or Birth Default": "Mezcla desenlace/antecedente sin fecha verificable",
+          "PCOS": "predictor",
+          "Sys BP": "Retirada del perfil corregido por patrón de ausencia asociado a etiqueta; no imputar ni generar indicadores.",
+          "Dia BP": "predictor",
+          "OGTT": "Prueba diagnóstica: posible fuga directa de etiqueta",
+          "Hemoglobin": "predictor",
+          "Sedentary Lifestyle": "predictor",
+          "Prediabetes": "Definición y momento no documentados; posible circularidad con etiqueta",
+          "Class Label(GDM /Non GDM)": "Etiqueta: nunca predictor"
+        },
+        "limitaciones": [
+          "Cohorte publicada de 3.525 filas; no se combina con Londres ni PhysioNet.",
+          "No hay identificador estable de persona; se agrupan perfiles completos iguales.",
+          "Tiempos de laboratorio y selección de participantes no verificables en el archivo: clasificación retrospectiva, sin afirmar predicción temprana.",
+          "Se retiraron IMC, HDL y sistólica para eliminar el atajo conocido de sus patrones de ausencia; los archivos originales permanecen intactos.",
+          "La reserva v2 de 705 filas ya fue consultada y queda apartada: no se vuelve a evaluar ni usar para elegir esta corrección.",
+          "Evaluación OOF anidada en desarrollo tras una auditoría previa: interna y exploratoria, no una nueva prueba independiente.",
+          "Eliminar este atajo no demuestra ausencia de otros sesgos de selección, construcción o disponibilidad temporal; se requiere otra cohorte independiente para comprobar transferencia.",
+          "Auditoría posterior, perfil histórico retirado: solo sus indicadores de ausencia alcanzaban AUC ROC 0.981 en desarrollo. El perfil vigente excluye IMC, HDL y sistólica, usa siete variables completas y rechaza faltantes, sin imputación ni indicadores. Sus máscaras son constantes (AUC 0,500); el atajo conocido queda eliminado de las entradas. Persisten límites de procedencia y otros sesgos posibles."
+        ],
+        "fuente": "https://www.kaggle.com/datasets/sumathisanthosh/gestational-diabetes-mellitus-gdm-data-set",
+        "estudio": "https://doi.org/10.32604/cmc.2021.017612",
+        "perfil": "india-completa-v3",
+        "reserva_historica_apartada": 705,
+        "filas_desarrollo_evaluables": 2820,
+        "perfiles_distintos_desarrollo": 2450,
+        "control_ausencias": {
+          "columnas_retiradas": [
+            "imc",
+            "hdl",
+            "sistolica"
+          ],
+          "entradas": [
+            "edad",
+            "embarazos",
+            "antecedente_familiar",
+            "sop",
+            "diastolica",
+            "hemoglobina",
+            "sedentarismo"
+          ],
+          "imputacion": false,
+          "indicadores": false,
+          "ausentes_desarrollo": 0,
+          "auc_mascara_ausencias_desarrollo": 0.5,
+          "explicacion": "Las siete entradas de desarrollo están completas; todas las máscaras de ausencia son idénticas. El pipeline rechaza NaN/inf en fit y predict."
+        }
+      },
+      "protocolo": {
+        "version": "multifuente-v3",
+        "semilla": 42,
+        "seleccion": "Average precision en validación interna de desarrollo; mismo protocolo para los cuatro algoritmos.",
+        "validacion": "3 particiones externas y 3 internas StratifiedGroupKFold: validación cruzada anidada.",
+        "agrupacion": "Londres: perfil de las cuatro entradas originales, conservando reserva v1; otras cohortes: perfil de todos los predictores, sin etiqueta ni ID.",
+        "preprocesado": "Londres/PhysioNet: imputación mediana con indicador y escalado dentro de fit. India: siete entradas completas, validador estricto sin imputación ni indicadores; escalado dentro de fit.",
+        "umbrales": "Predicción por umbral predeterminado del estimador; no se optimiza con prueba ni OOF externo.",
+        "desbalance": "Pesos balanced para regresión, árbol y SVM; balanced_subsample para bosque. Sin SMOTE.",
+        "londres": "Reserva histórica v1 reconstruida y excluida de todo ajuste; seguimiento no independiente. CV anidada solo en desarrollo.",
+        "india": "Reserva v2 ya consultada (~20%) apartada sin reevaluar. Perfil corregido de siete entradas completas y agrupación por esas entradas. Solo OOF anidado en desarrollo; evaluación exploratoria posterior a auditoría.",
+        "physionet": "Sin reserva pequeña adicional; CV anidada OOF. Artefactos finales ajustados con toda la cohorte elegible, sin presentar su resustitución como validación.",
+        "intervalos": "Percentiles 2.5/97.5 de 300 bootstrap por grupos de predicciones de evaluación; condicionales a partición/ajuste, sin validación externa.",
+        "recursos": "Un proceso, un hilo científico, n_jobs=1; sin servidor web ni entrenamiento en peticiones.",
+        "grillas": {
+          "regresion_logistica": {
+            "modelo__C": [
+              0.1,
+              1.0,
+              10.0
+            ]
+          },
+          "arbol_decision": {
+            "modelo__max_depth": [
+              3,
+              6
+            ],
+            "modelo__min_samples_leaf": [
+              10,
+              30
+            ]
+          },
+          "svm": {
+            "modelo__C": [
+              0.1,
+              1.0,
+              10.0
+            ]
+          },
+          "random_forest": {
+            "modelo__max_depth": [
+              6,
+              null
+            ],
+            "modelo__min_samples_leaf": [
+              5,
+              20
+            ]
+          }
+        },
+        "sha256": "7eb5585c6938952806944e6c9c956e2f4f70c8cb2e274758ccc9732100bdff1f",
+        "desarrollo": 2820,
+        "prueba_reservada": 0,
+        "positivos_desarrollo": 1098,
+        "positivos_prueba": 0,
+        "tipo_evaluacion": "Validación cruzada anidada OOF en desarrollo; reserva histórica apartada sin reevaluar",
+        "solapamiento_perfiles": 0,
+        "reserva_historica_apartada": 705,
+        "huella_particion": "74196732d46b6bc82a8880572365827334ee0ffaf46851bb89f10ff7cb61e877"
+      },
+      "caracteristicas": [
+        {
+          "clave": "edad",
+          "etiqueta": "Edad registrada",
+          "columna_fuente": "Age",
+          "minimo": 20.0,
+          "maximo": 45.0
+        },
+        {
+          "clave": "embarazos",
+          "etiqueta": "Número de embarazos",
+          "columna_fuente": "No of Pregnancy",
+          "minimo": 1.0,
+          "maximo": 4.0
+        },
+        {
+          "clave": "antecedente_familiar",
+          "etiqueta": "Antecedente familiar",
+          "columna_fuente": "Family History",
+          "minimo": 0.0,
+          "maximo": 1.0
+        },
+        {
+          "clave": "sop",
+          "etiqueta": "Síndrome de ovario poliquístico",
+          "columna_fuente": "PCOS",
+          "minimo": 0.0,
+          "maximo": 1.0
+        },
+        {
+          "clave": "diastolica",
+          "etiqueta": "Presión diastólica",
+          "columna_fuente": "Dia BP",
+          "minimo": 60.0,
+          "maximo": 124.0
+        },
+        {
+          "clave": "hemoglobina",
+          "etiqueta": "Hemoglobina",
+          "columna_fuente": "Hemoglobin",
+          "minimo": 9.0,
+          "maximo": 18.0
+        },
+        {
+          "clave": "sedentarismo",
+          "etiqueta": "Sedentarismo",
+          "columna_fuente": "Sedentary Lifestyle",
+          "minimo": 0.0,
+          "maximo": 1.0
+        }
+      ],
+      "modelos": [
+        {
+          "id": "regresion_logistica",
+          "nombre": "Regresión logística",
+          "archivo": "regresion_logistica.joblib",
+          "sha256": "6e6d8601f730aafbafac362599fe70feec000a3fee64a2d911d574fbd3557eae",
+          "protocolo_sha256": "7eb5585c6938952806944e6c9c956e2f4f70c8cb2e274758ccc9732100bdff1f",
+          "parametros": {
+            "modelo__C": 0.1
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__C": 0.1
+            },
+            {
+              "modelo__C": 10.0
+            },
+            {
+              "modelo__C": 0.1
+            }
+          ],
+          "seleccion_ap_interna": 0.9311446140585374,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__C": 0.1
+              },
+              "media_ap": 0.9311446140585374,
+              "desviacion_ap": 0.006470344874912959
+            },
+            {
+              "parametros": {
+                "modelo__C": 1.0
+              },
+              "media_ap": 0.9311086362700632,
+              "desviacion_ap": 0.006360421767156226
+            },
+            {
+              "parametros": {
+                "modelo__C": 10.0
+              },
+              "media_ap": 0.9311206521630035,
+              "desviacion_ap": 0.0063932216245001046
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.8978723404255319,
+              "desviacion": 0.0060802936877596934
+            },
+            "exactitud_balanceada": {
+              "media": 0.891789316019624,
+              "desviacion": 0.004747784144800622
+            },
+            "sensibilidad": {
+              "media": 0.8642987249544626,
+              "desviacion": 0.0012879904939645688
+            },
+            "especificidad": {
+              "media": 0.9192799070847851,
+              "desviacion": 0.010770753188729035
+            },
+            "precision": {
+              "media": 0.8725091468282283,
+              "desviacion": 0.014535793978680074
+            },
+            "f1": {
+              "media": 0.868312758350553,
+              "desviacion": 0.006603338074100324
+            },
+            "roc_auc": {
+              "media": 0.9607173003814348,
+              "desviacion": 0.0009855564685894841
+            },
+            "pr_auc_ap": {
+              "media": 0.9308477720687929,
+              "desviacion": 0.00567417242764531
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.9031914893617021,
+              "exactitud_balanceada": 0.8959797033567525,
+              "sensibilidad": 0.8633879781420765,
+              "especificidad": 0.9285714285714286,
+              "precision": 0.8851540616246498,
+              "f1": 0.8741355463347165,
+              "roc_auc": 0.9620294739247159,
+              "pr_auc_ap": 0.9367956107594704,
+              "matriz_confusion": [
+                [
+                  533,
+                  41
+                ],
+                [
+                  50,
+                  316
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            },
+            {
+              "exactitud": 0.9010638297872341,
+              "exactitud_balanceada": 0.8942375430780068,
+              "sensibilidad": 0.8633879781420765,
+              "especificidad": 0.9250871080139372,
+              "precision": 0.8802228412256268,
+              "f1": 0.8717241379310345,
+              "roc_auc": 0.9604681936749111,
+              "pr_auc_ap": 0.9232089025318406,
+              "matriz_confusion": [
+                [
+                  531,
+                  43
+                ],
+                [
+                  50,
+                  316
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            },
+            {
+              "exactitud": 0.8893617021276595,
+              "exactitud_balanceada": 0.8851507016241122,
+              "sensibilidad": 0.8661202185792349,
+              "especificidad": 0.9041811846689896,
+              "precision": 0.8521505376344086,
+              "f1": 0.8590785907859079,
+              "roc_auc": 0.9596542335446773,
+              "pr_auc_ap": 0.9325388029150679,
+              "matriz_confusion": [
+                [
+                  519,
+                  55
+                ],
+                [
+                  49,
+                  317
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.8978723404255319,
+            "exactitud_balanceada": 0.891789316019624,
+            "sensibilidad": 0.8642987249544627,
+            "especificidad": 0.9192799070847851,
+            "precision": 0.8722426470588235,
+            "f1": 0.868252516010979,
+            "roc_auc": 0.9605417092422289,
+            "pr_auc_ap": 0.9261709522189534,
+            "matriz_confusion": [
+              [
+                1583,
+                139
+              ],
+              [
+                149,
+                949
+              ]
+            ],
+            "n": 2820,
+            "positivos": 1098
+          },
+          "prueba": {
+            "exactitud": 0.8978723404255319,
+            "exactitud_balanceada": 0.891789316019624,
+            "sensibilidad": 0.8642987249544627,
+            "especificidad": 0.9192799070847851,
+            "precision": 0.8722426470588235,
+            "f1": 0.868252516010979,
+            "roc_auc": 0.9605417092422289,
+            "pr_auc_ap": 0.9261709522189534,
+            "matriz_confusion": [
+              [
+                1583,
+                139
+              ],
+              [
+                149,
+                949
+              ]
+            ],
+            "n": 2820,
+            "positivos": 1098
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.9533243030858987,
+              0.9667208054103512
+            ],
+            "pr_auc_ap": [
+              0.9087251548236415,
+              0.9434921478307079
+            ],
+            "sensibilidad": [
+              0.8437675755335371,
+              0.8839020327559014
+            ],
+            "especificidad": [
+              0.9015186858011032,
+              0.9357200969327809
+            ]
+          },
+          "segundos": 3.05
+        },
+        {
+          "id": "arbol_decision",
+          "nombre": "Árbol de decisión",
+          "archivo": "arbol_decision.joblib",
+          "sha256": "0ad778e68bc42e22c9514fa7338d3e7e6ad47f9f0bab69c2ee9131eed024ca8c",
+          "protocolo_sha256": "7eb5585c6938952806944e6c9c956e2f4f70c8cb2e274758ccc9732100bdff1f",
+          "parametros": {
+            "modelo__max_depth": 6,
+            "modelo__min_samples_leaf": 10
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 10
+            },
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 10
+            },
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 10
+            }
+          ],
+          "seleccion_ap_interna": 0.9613094951125419,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__max_depth": 3,
+                "modelo__min_samples_leaf": 10
+              },
+              "media_ap": 0.9059214400806302,
+              "desviacion_ap": 0.005632905029079007
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 3,
+                "modelo__min_samples_leaf": 30
+              },
+              "media_ap": 0.9139705718062037,
+              "desviacion_ap": 0.006648348135403124
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 10
+              },
+              "media_ap": 0.9613094951125419,
+              "desviacion_ap": 0.007430967214270426
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 30
+              },
+              "media_ap": 0.9502730583405782,
+              "desviacion_ap": 0.009293093435301698
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.9634751773049647,
+              "desviacion": 0.006402648966407005
+            },
+            "exactitud_balanceada": {
+              "media": 0.9639874209046541,
+              "desviacion": 0.0058065536543600894
+            },
+            "sensibilidad": {
+              "media": 0.9663023679417121,
+              "desviacion": 0.007834540316067975
+            },
+            "especificidad": {
+              "media": 0.9616724738675958,
+              "desviacion": 0.010257561981797735
+            },
+            "precision": {
+              "media": 0.9416860420057351,
+              "desviacion": 0.014752879629149233
+            },
+            "f1": {
+              "media": 0.9537519864930729,
+              "desviacion": 0.007900370604458362
+            },
+            "roc_auc": {
+              "media": 0.9833685573389692,
+              "desviacion": 0.002332354229863118
+            },
+            "pr_auc_ap": {
+              "media": 0.9587854384958975,
+              "desviacion": 0.007227561225392249
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.9723404255319149,
+              "exactitud_balanceada": 0.9714114354258296,
+              "sensibilidad": 0.9672131147540983,
+              "especificidad": 0.975609756097561,
+              "precision": 0.9619565217391305,
+              "f1": 0.9645776566757494,
+              "roc_auc": 0.9838659774185563,
+              "pr_auc_ap": 0.958260481282488,
+              "matriz_confusion": [
+                [
+                  560,
+                  14
+                ],
+                [
+                  12,
+                  354
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            },
+            {
+              "exactitud": 0.9574468085106383,
+              "exactitud_balanceada": 0.9572361531577844,
+              "sensibilidad": 0.9562841530054644,
+              "especificidad": 0.9581881533101045,
+              "precision": 0.9358288770053476,
+              "f1": 0.9459459459459459,
+              "roc_auc": 0.9859437177509949,
+              "pr_auc_ap": 0.967888153346236,
+              "matriz_confusion": [
+                [
+                  550,
+                  24
+                ],
+                [
+                  16,
+                  350
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            },
+            {
+              "exactitud": 0.9606382978723405,
+              "exactitud_balanceada": 0.9633146741303478,
+              "sensibilidad": 0.9754098360655737,
+              "especificidad": 0.9512195121951219,
+              "precision": 0.9272727272727272,
+              "f1": 0.9507323568575233,
+              "roc_auc": 0.9802959768473563,
+              "pr_auc_ap": 0.9502076808589683,
+              "matriz_confusion": [
+                [
+                  546,
+                  28
+                ],
+                [
+                  9,
+                  357
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.9634751773049646,
+            "exactitud_balanceada": 0.963987420904654,
+            "sensibilidad": 0.9663023679417122,
+            "especificidad": 0.9616724738675958,
+            "precision": 0.9414374445430346,
+            "f1": 0.9537078651685393,
+            "roc_auc": 0.9826445083342324,
+            "pr_auc_ap": 0.9598987265159749,
+            "matriz_confusion": [
+              [
+                1656,
+                66
+              ],
+              [
+                37,
+                1061
+              ]
+            ],
+            "n": 2820,
+            "positivos": 1098
+          },
+          "prueba": {
+            "exactitud": 0.9634751773049646,
+            "exactitud_balanceada": 0.963987420904654,
+            "sensibilidad": 0.9663023679417122,
+            "especificidad": 0.9616724738675958,
+            "precision": 0.9414374445430346,
+            "f1": 0.9537078651685393,
+            "roc_auc": 0.9826445083342324,
+            "pr_auc_ap": 0.9598987265159749,
+            "matriz_confusion": [
+              [
+                1656,
+                66
+              ],
+              [
+                37,
+                1061
+              ]
+            ],
+            "n": 2820,
+            "positivos": 1098
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.9777480514749525,
+              0.9873602889737055
+            ],
+            "pr_auc_ap": [
+              0.9460621534027968,
+              0.9727648000355794
+            ],
+            "sensibilidad": [
+              0.9554451871657754,
+              0.9767241832059542
+            ],
+            "especificidad": [
+              0.951670325106787,
+              0.9704621453387378
+            ]
+          },
+          "segundos": 3.0
+        },
+        {
+          "id": "svm",
+          "nombre": "SVM",
+          "archivo": "svm.joblib",
+          "sha256": "7f1440add391c4e216040424f897a563349a583a7ffb0c38fde31e0741205f13",
+          "protocolo_sha256": "7eb5585c6938952806944e6c9c956e2f4f70c8cb2e274758ccc9732100bdff1f",
+          "parametros": {
+            "modelo__C": 10.0
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__C": 10.0
+            },
+            {
+              "modelo__C": 10.0
+            },
+            {
+              "modelo__C": 10.0
+            }
+          ],
+          "seleccion_ap_interna": 0.972908180651693,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__C": 0.1
+              },
+              "media_ap": 0.9554090566725466,
+              "desviacion_ap": 0.009804921571310837
+            },
+            {
+              "parametros": {
+                "modelo__C": 1.0
+              },
+              "media_ap": 0.9633757908916002,
+              "desviacion_ap": 0.011082176054777746
+            },
+            {
+              "parametros": {
+                "modelo__C": 10.0
+              },
+              "media_ap": 0.972908180651693,
+              "desviacion_ap": 0.008629307543524572
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.9652482269503547,
+              "desviacion": 0.0021859624124003587
+            },
+            "exactitud_balanceada": {
+              "media": 0.9652742077772065,
+              "desviacion": 0.001215223212138867
+            },
+            "sensibilidad": {
+              "media": 0.965391621129326,
+              "desviacion": 0.003407702538045488
+            },
+            "especificidad": {
+              "media": 0.9651567944250871,
+              "desviacion": 0.00568987164409565
+            },
+            "precision": {
+              "media": 0.9465259659742659,
+              "desviacion": 0.008102859941421759
+            },
+            "f1": {
+              "media": 0.9558310868387939,
+              "desviacion": 0.0025171242453557357
+            },
+            "roc_auc": {
+              "media": 0.9860055977608956,
+              "desviacion": 0.0009742160733521242
+            },
+            "pr_auc_ap": {
+              "media": 0.9702387595643368,
+              "desviacion": 0.004963283236561041
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.9680851063829787,
+              "exactitud_balanceada": 0.9669370347099255,
+              "sensibilidad": 0.9617486338797814,
+              "especificidad": 0.9721254355400697,
+              "precision": 0.9565217391304348,
+              "f1": 0.9591280653950953,
+              "roc_auc": 0.9868100378896061,
+              "pr_auc_ap": 0.9772442720548595,
+              "matriz_confusion": [
+                [
+                  558,
+                  16
+                ],
+                [
+                  14,
+                  352
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            },
+            {
+              "exactitud": 0.9627659574468085,
+              "exactitud_balanceada": 0.9640667542506807,
+              "sensibilidad": 0.9699453551912568,
+              "especificidad": 0.9581881533101045,
+              "precision": 0.9366754617414248,
+              "f1": 0.9530201342281879,
+              "roc_auc": 0.986572037851526,
+              "pr_auc_ap": 0.9671146413894531,
+              "matriz_confusion": [
+                [
+                  550,
+                  24
+                ],
+                [
+                  11,
+                  355
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            },
+            {
+              "exactitud": 0.9648936170212766,
+              "exactitud_balanceada": 0.9648188343710135,
+              "sensibilidad": 0.9644808743169399,
+              "especificidad": 0.9651567944250871,
+              "precision": 0.9463806970509383,
+              "f1": 0.9553450608930988,
+              "roc_auc": 0.9846347175415548,
+              "pr_auc_ap": 0.9663573652486978,
+              "matriz_confusion": [
+                [
+                  554,
+                  20
+                ],
+                [
+                  13,
+                  353
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.9652482269503546,
+            "exactitud_balanceada": 0.9652742077772065,
+            "sensibilidad": 0.9653916211293261,
+            "especificidad": 0.9651567944250871,
+            "precision": 0.9464285714285714,
+            "f1": 0.9558160504959423,
+            "roc_auc": 0.9859061666338755,
+            "pr_auc_ap": 0.9703508898891215,
+            "matriz_confusion": [
+              [
+                1662,
+                60
+              ],
+              [
+                38,
+                1060
+              ]
+            ],
+            "n": 2820,
+            "positivos": 1098
+          },
+          "prueba": {
+            "exactitud": 0.9652482269503546,
+            "exactitud_balanceada": 0.9652742077772065,
+            "sensibilidad": 0.9653916211293261,
+            "especificidad": 0.9651567944250871,
+            "precision": 0.9464285714285714,
+            "f1": 0.9558160504959423,
+            "roc_auc": 0.9859061666338755,
+            "pr_auc_ap": 0.9703508898891215,
+            "matriz_confusion": [
+              [
+                1662,
+                60
+              ],
+              [
+                38,
+                1060
+              ]
+            ],
+            "n": 2820,
+            "positivos": 1098
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.9817287671851783,
+              0.9903034664651066
+            ],
+            "pr_auc_ap": [
+              0.9572899239130441,
+              0.9816965330792782
+            ],
+            "sensibilidad": [
+              0.9558153961969553,
+              0.9749453537238685
+            ],
+            "especificidad": [
+              0.9557564526551868,
+              0.9730825603552917
+            ]
+          },
+          "segundos": 4.45
+        },
+        {
+          "id": "random_forest",
+          "nombre": "Random Forest",
+          "archivo": "random_forest.joblib",
+          "sha256": "0d010cbb4b14b33fa593315c393da04df43da30acc98e6e68caa6068efa8402d",
+          "protocolo_sha256": "7eb5585c6938952806944e6c9c956e2f4f70c8cb2e274758ccc9732100bdff1f",
+          "parametros": {
+            "modelo__max_depth": null,
+            "modelo__min_samples_leaf": 5
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__max_depth": null,
+              "modelo__min_samples_leaf": 5
+            },
+            {
+              "modelo__max_depth": null,
+              "modelo__min_samples_leaf": 5
+            },
+            {
+              "modelo__max_depth": null,
+              "modelo__min_samples_leaf": 5
+            }
+          ],
+          "seleccion_ap_interna": 0.9867346586288664,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 5
+              },
+              "media_ap": 0.9837927579531889,
+              "desviacion_ap": 0.00019783027082225023
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 20
+              },
+              "media_ap": 0.9745648724542496,
+              "desviacion_ap": 0.0015818455111224173
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": null,
+                "modelo__min_samples_leaf": 5
+              },
+              "media_ap": 0.9867346586288664,
+              "desviacion_ap": 0.002910502065018042
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": null,
+                "modelo__min_samples_leaf": 20
+              },
+              "media_ap": 0.975882632489442,
+              "desviacion_ap": 0.001746259982985785
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.9698581560283688,
+              "desviacion": 0.004371924824800675
+            },
+            "exactitud_balanceada": {
+              "media": 0.9735042490940132,
+              "desviacion": 0.0035605852146205048
+            },
+            "sensibilidad": {
+              "media": 0.9899817850637523,
+              "desviacion": 0.0012879904939645688
+            },
+            "especificidad": {
+              "media": 0.9570267131242741,
+              "desviacion": 0.007299538379777342
+            },
+            "precision": {
+              "media": 0.9363747964564476,
+              "desviacion": 0.010177250844590384
+            },
+            "f1": {
+              "media": 0.9624021490745229,
+              "desviacion": 0.0052584262193457075
+            },
+            "roc_auc": {
+              "media": 0.9936644389863103,
+              "desviacion": 0.0003129557214812707
+            },
+            "pr_auc_ap": {
+              "media": 0.9864875044997959,
+              "desviacion": 0.0008298292051445642
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.975531914893617,
+              "exactitud_balanceada": 0.9779849964775995,
+              "sensibilidad": 0.9890710382513661,
+              "especificidad": 0.9668989547038328,
+              "precision": 0.9501312335958005,
+              "f1": 0.9692101740294511,
+              "roc_auc": 0.994083319053331,
+              "pr_auc_ap": 0.9874675644031816,
+              "matriz_confusion": [
+                [
+                  555,
+                  19
+                ],
+                [
+                  4,
+                  362
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            },
+            {
+              "exactitud": 0.9691489361702128,
+              "exactitud_balanceada": 0.9732535557205689,
+              "sensibilidad": 0.9918032786885246,
+              "especificidad": 0.9547038327526133,
+              "precision": 0.9331619537275064,
+              "f1": 0.9615894039735099,
+              "roc_auc": 0.9933312389329982,
+              "pr_auc_ap": 0.9865565243704782,
+              "matriz_confusion": [
+                [
+                  548,
+                  26
+                ],
+                [
+                  3,
+                  363
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            },
+            {
+              "exactitud": 0.9648936170212766,
+              "exactitud_balanceada": 0.9692741950838712,
+              "sensibilidad": 0.9890710382513661,
+              "especificidad": 0.9494773519163763,
+              "precision": 0.9258312020460358,
+              "f1": 0.9564068692206077,
+              "roc_auc": 0.9935787589726015,
+              "pr_auc_ap": 0.9854384247257276,
+              "matriz_confusion": [
+                [
+                  545,
+                  29
+                ],
+                [
+                  4,
+                  362
+                ]
+              ],
+              "n": 940,
+              "positivos": 366
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.9698581560283688,
+            "exactitud_balanceada": 0.9735042490940131,
+            "sensibilidad": 0.9899817850637522,
+            "especificidad": 0.9570267131242741,
+            "precision": 0.9362618432385874,
+            "f1": 0.962372731297034,
+            "roc_auc": 0.9936453989832639,
+            "pr_auc_ap": 0.9864853735040786,
+            "matriz_confusion": [
+              [
+                1648,
+                74
+              ],
+              [
+                11,
+                1087
+              ]
+            ],
+            "n": 2820,
+            "positivos": 1098
+          },
+          "prueba": {
+            "exactitud": 0.9698581560283688,
+            "exactitud_balanceada": 0.9735042490940131,
+            "sensibilidad": 0.9899817850637522,
+            "especificidad": 0.9570267131242741,
+            "precision": 0.9362618432385874,
+            "f1": 0.962372731297034,
+            "roc_auc": 0.9936453989832639,
+            "pr_auc_ap": 0.9864853735040786,
+            "matriz_confusion": [
+              [
+                1648,
+                74
+              ],
+              [
+                11,
+                1087
+              ]
+            ],
+            "n": 2820,
+            "positivos": 1098
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.9913849574310742,
+              0.995628980581902
+            ],
+            "pr_auc_ap": [
+              0.9801013601551233,
+              0.9918096325812201
+            ],
+            "sensibilidad": [
+              0.9833228246393709,
+              0.9954652154038127
+            ],
+            "especificidad": [
+              0.9455501220421724,
+              0.9671307211403147
+            ]
+          },
+          "segundos": 30.22
+        }
+      ],
+      "control_calidad": {
+        "estado": "atajo_ausencias_eliminado_del_perfil",
+        "explicacion": "Se excluyen por contrato IMC, HDL y sistólica; no se imputa ni se añaden máscaras. Se rechazan faltantes en las siete entradas incluidas.",
+        "alcance": "No demuestra que el conjunto carezca de otros sesgos; requiere evaluación en otra cohorte independiente."
+      },
+      "referencia": {
+        "id": "referencia",
+        "nombre": "Referencia mayoritaria",
+        "prueba": {
+          "exactitud": 0.6106382978723405,
+          "exactitud_balanceada": 0.5,
+          "sensibilidad": 0.0,
+          "especificidad": 1.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "pr_auc_ap": 0.3893617021276596,
+          "matriz_confusion": [
+            [
+              1722,
+              0
+            ],
+            [
+              1098,
+              0
+            ]
+          ],
+          "n": 2820,
+          "positivos": 1098
+        }
+      },
+      "ejecucion": "correccion-india-v3-20261108212024",
+      "ubicacion_artefactos": "experimentos_ia\\correccion-india-v3-20261108212024\\india",
+      "calidad_datos": {
+        "fase": "Auditoría descriptiva posterior a los resultados; sin usar la reserva ni modificar selección, umbrales o artefactos.",
+        "realizado_en": "2026-11-08T21:22:19.889630+00:00",
+        "cohorte_sha256": "219dc849729d5d709289ce7bb3035f217b1b8380a2e9cec76d3b48facf50f3ec",
+        "n_desarrollo": 2820,
+        "positivos_desarrollo": 1098,
+        "faltantes_por_clase": {
+          "edad": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "embarazos": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "imc": {
+            "0": 0.5,
+            "1": 0.0
+          },
+          "hdl": {
+            "0": 0.02497096399535424,
+            "1": 0.6894353369763205
+          },
+          "antecedente_familiar": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "sop": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "sistolica": {
+            "0": 0.6724738675958188,
+            "1": 0.17486338797814208
+          },
+          "diastolica": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "hemoglobina": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "sedentarismo": {
+            "0": 0.0,
+            "1": 0.0
+          }
+        },
+        "clasificador_solo_ausencias": {
+          "metodo": "Regresión logística prefijada; OOF 3 pliegues por los grupos originales de desarrollo; entradas solo indicadores de ausencia, sin valores clínicos.",
+          "roc_auc": 0.98128843700615,
+          "pr_auc_ap": 0.9628841417360697
+        },
+        "perfil_auditado": "histórico-v2-con-diez-entradas",
+        "correccion_vigente": {
+          "columnas_retiradas": [
+            "imc",
+            "hdl",
+            "sistolica"
+          ],
+          "entradas": [
+            "edad",
+            "embarazos",
+            "antecedente_familiar",
+            "sop",
+            "diastolica",
+            "hemoglobina",
+            "sedentarismo"
+          ],
+          "imputacion": false,
+          "indicadores": false,
+          "ausentes_desarrollo": 0,
+          "auc_mascara_ausencias_desarrollo": 0.5,
+          "explicacion": "Las siete entradas de desarrollo están completas; todas las máscaras de ausencia son idénticas. El pipeline rechaza NaN/inf en fit y predict."
+        }
+      }
+    },
+    {
+      "id": "physionet",
+      "cohorte": {
+        "archivo": "visceral_fat.csv",
+        "sha256": "2ffeff87063bb8bf4c46c7d1c16cf670d183e3873979cc38db3a9a8e958055c0",
+        "filas_originales": 133,
+        "filas_utilizadas": 131,
+        "positivos": 17,
+        "exclusiones": {
+          "gestacion_fuera_del_intervalo_basal": 1,
+          "diabetes_previa_o_desconocida": 1
+        },
+        "faltantes_tras_validar": {
+          "edad": 0,
+          "etnia": 1,
+          "diastolica": 0,
+          "sistolica": 0,
+          "grasa_visceral": 0,
+          "embarazos": 5,
+          "imc": 1,
+          "gestacion_medicion_dias": 0
+        },
+        "perfiles_distintos": 131,
+        "columnas": {
+          "number": "Identificador",
+          "age (years)": "predictor",
+          "ethnicity": "predictor",
+          "diabetes mellitus": "Filtro de elegibilidad por diabetes previa; nunca predictor",
+          "mean diastolic bp (mmhg)": "predictor",
+          "mean systolic bp (mmhg)": "predictor",
+          "central armellini fat (mm)": "predictor",
+          "current gestational age": "predictor",
+          "pregnancies (number)": "predictor",
+          "first fasting glucose (mg/dl)": "Glucosa que puede participar en la etiqueta: excluida por posible fuga",
+          "bmi pregestational (kg/m)": "predictor",
+          "gestational age at birth": "Desenlace futuro del parto",
+          "type of delivery": "Desenlace del parto",
+          "child birth weight (g)": "Desenlace futuro",
+          "gestational dm": "Etiqueta: nunca predictor"
+        },
+        "limitaciones": [
+          "Muestra pequeña con pocos positivos: solo validación cruzada interna anidada; alta incertidumbre.",
+          "Etiqueta registrada en atención habitual, sin armonizar con las otras cohortes.",
+          "Se excluyen diabetes previa y mediciones posteriores a 20 semanas completas.",
+          "La copia del CSV de la carpeta datos tiene el mismo SHA-256: no se duplica la muestra."
+        ],
+        "fuente": "https://physionet.org/content/maternal-visceral-adipose/1.0.0/",
+        "estudio": "https://doi.org/10.13026/p729-7p53"
+      },
+      "protocolo": {
+        "version": "multifuente-v2",
+        "semilla": 42,
+        "seleccion": "Average precision en validación interna de desarrollo; mismo protocolo para los cuatro algoritmos.",
+        "validacion": "3 particiones externas y 3 internas StratifiedGroupKFold: validación cruzada anidada.",
+        "agrupacion": "Londres: perfil de las cuatro entradas originales, conservando reserva v1; otras cohortes: perfil de todos los predictores, sin etiqueta ni ID.",
+        "preprocesado": "Imputación mediana con indicador de ausencia y escalado, ambos ajustados exclusivamente dentro de cada fit.",
+        "umbrales": "Predicción por umbral predeterminado del estimador; no se optimiza con prueba ni OOF externo.",
+        "desbalance": "Pesos balanced para regresión, árbol y SVM; balanced_subsample para bosque. Sin SMOTE.",
+        "londres": "Reserva histórica v1 reconstruida y excluida de todo ajuste; seguimiento no independiente. CV anidada solo en desarrollo.",
+        "india": "Reserva nueva por grupos (~20%), excluida de todo ajuste. CV anidada en desarrollo; prueba una vez tras congelar búsqueda.",
+        "physionet": "Sin reserva pequeña adicional; CV anidada OOF. Artefactos finales ajustados con toda la cohorte elegible, sin presentar su resustitución como validación.",
+        "intervalos": "Percentiles 2.5/97.5 de 300 bootstrap por grupos de predicciones de evaluación; condicionales a partición/ajuste, sin validación externa.",
+        "recursos": "Un proceso, un hilo científico, n_jobs=1; sin servidor web ni entrenamiento en peticiones.",
+        "grillas": {
+          "regresion_logistica": {
+            "modelo__C": [
+              0.1,
+              1.0,
+              10.0
+            ]
+          },
+          "arbol_decision": {
+            "modelo__max_depth": [
+              3,
+              6
+            ],
+            "modelo__min_samples_leaf": [
+              10,
+              30
+            ]
+          },
+          "svm": {
+            "modelo__C": [
+              0.1,
+              1.0,
+              10.0
+            ]
+          },
+          "random_forest": {
+            "modelo__max_depth": [
+              6,
+              null
+            ],
+            "modelo__min_samples_leaf": [
+              5,
+              20
+            ]
+          }
+        },
+        "sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+        "desarrollo": 131,
+        "prueba_reservada": 0,
+        "positivos_desarrollo": 17,
+        "positivos_prueba": 0,
+        "tipo_evaluacion": "Validación cruzada anidada OOF (sin prueba separada)",
+        "solapamiento_perfiles": 0,
+        "huella_particion": "71df373331cbf5098f4a23f579ea06453c85d2d84b3661a410992e4dc28dca28"
+      },
+      "caracteristicas": [
+        {
+          "clave": "edad",
+          "etiqueta": "Edad registrada",
+          "columna_fuente": "age (years)",
+          "minimo": 15.0,
+          "maximo": 43.0
+        },
+        {
+          "clave": "etnia",
+          "etiqueta": "Etnia codificada en la fuente",
+          "columna_fuente": "ethnicity",
+          "minimo": 0.0,
+          "maximo": 1.0
+        },
+        {
+          "clave": "diastolica",
+          "etiqueta": "Presión diastólica",
+          "columna_fuente": "mean diastolic bp (mmhg)",
+          "minimo": 51.5,
+          "maximo": 100.5
+        },
+        {
+          "clave": "sistolica",
+          "etiqueta": "Presión sistólica",
+          "columna_fuente": "mean systolic bp (mmhg)",
+          "minimo": 90.0,
+          "maximo": 167.0
+        },
+        {
+          "clave": "grasa_visceral",
+          "etiqueta": "Grasa visceral Armellini",
+          "columna_fuente": "central armellini fat (mm)",
+          "minimo": 12.7,
+          "maximo": 94.4
+        },
+        {
+          "clave": "embarazos",
+          "etiqueta": "Número de embarazos",
+          "columna_fuente": "pregnancies (number)",
+          "minimo": 1.0,
+          "maximo": 9.0
+        },
+        {
+          "clave": "imc",
+          "etiqueta": "IMC pregestacional",
+          "columna_fuente": "bmi pregestational (kg/m)",
+          "minimo": 15.81,
+          "maximo": 55.36
+        },
+        {
+          "clave": "gestacion_medicion_dias",
+          "etiqueta": "Gestación al medir (días)",
+          "columna_fuente": "current gestational age",
+          "minimo": 44.0,
+          "maximo": 141.0
+        }
+      ],
+      "modelos": [
+        {
+          "id": "regresion_logistica",
+          "nombre": "Regresión logística",
+          "archivo": "regresion_logistica.joblib",
+          "sha256": "1780e8d6771e5b8a447408226a079707df280e82aaab68824c75f1a8770b6aa9",
+          "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+          "parametros": {
+            "modelo__C": 0.1
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__C": 0.1
+            },
+            {
+              "modelo__C": 10.0
+            },
+            {
+              "modelo__C": 1.0
+            }
+          ],
+          "seleccion_ap_interna": 0.29480362697274465,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__C": 0.1
+              },
+              "media_ap": 0.29480362697274465,
+              "desviacion_ap": 0.10519493996870696
+            },
+            {
+              "parametros": {
+                "modelo__C": 1.0
+              },
+              "media_ap": 0.2811530508958429,
+              "desviacion_ap": 0.09112446379643584
+            },
+            {
+              "parametros": {
+                "modelo__C": 10.0
+              },
+              "media_ap": 0.2723759092693917,
+              "desviacion_ap": 0.0799749832602417
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.755461592670895,
+              "desviacion": 0.04442541934453699
+            },
+            "exactitud_balanceada": {
+              "media": 0.7371345029239768,
+              "desviacion": 0.03803642920028462
+            },
+            "sensibilidad": {
+              "media": 0.7111111111111112,
+              "desviacion": 0.1498970840359116
+            },
+            "especificidad": {
+              "media": 0.7631578947368421,
+              "desviacion": 0.07443229275647871
+            },
+            "precision": {
+              "media": 0.31805555555555554,
+              "desviacion": 0.04440102045318273
+            },
+            "f1": {
+              "media": 0.4277056277056277,
+              "desviacion": 0.02227650273639584
+            },
+            "roc_auc": {
+              "media": 0.7263157894736842,
+              "desviacion": 0.023285577476098853
+            },
+            "pr_auc_ap": {
+              "media": 0.3666009916009916,
+              "desviacion": 0.047100812815414485
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.7272727272727273,
+              "exactitud_balanceada": 0.7719298245614035,
+              "sensibilidad": 0.8333333333333334,
+              "especificidad": 0.7105263157894737,
+              "precision": 0.3125,
+              "f1": 0.45454545454545453,
+              "roc_auc": 0.7587719298245614,
+              "pr_auc_ap": 0.3024801587301587,
+              "matriz_confusion": [
+                [
+                  27,
+                  11
+                ],
+                [
+                  1,
+                  5
+                ]
+              ],
+              "n": 44,
+              "positivos": 6
+            },
+            {
+              "exactitud": 0.8181818181818182,
+              "exactitud_balanceada": 0.6842105263157895,
+              "sensibilidad": 0.5,
+              "especificidad": 0.868421052631579,
+              "precision": 0.375,
+              "f1": 0.42857142857142855,
+              "roc_auc": 0.7149122807017545,
+              "pr_auc_ap": 0.38303710178710176,
+              "matriz_confusion": [
+                [
+                  33,
+                  5
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "n": 44,
+              "positivos": 6
+            },
+            {
+              "exactitud": 0.7209302325581395,
+              "exactitud_balanceada": 0.7552631578947369,
+              "sensibilidad": 0.8,
+              "especificidad": 0.7105263157894737,
+              "precision": 0.26666666666666666,
+              "f1": 0.4,
+              "roc_auc": 0.7052631578947369,
+              "pr_auc_ap": 0.41428571428571426,
+              "matriz_confusion": [
+                [
+                  27,
+                  11
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "n": 43,
+              "positivos": 5
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.7557251908396947,
+            "exactitud_balanceada": 0.7345201238390093,
+            "sensibilidad": 0.7058823529411765,
+            "especificidad": 0.7631578947368421,
+            "precision": 0.3076923076923077,
+            "f1": 0.42857142857142855,
+            "roc_auc": 0.7007223942208463,
+            "pr_auc_ap": 0.3278262784010369,
+            "matriz_confusion": [
+              [
+                87,
+                27
+              ],
+              [
+                5,
+                12
+              ]
+            ],
+            "n": 131,
+            "positivos": 17
+          },
+          "prueba": {
+            "exactitud": 0.7557251908396947,
+            "exactitud_balanceada": 0.7345201238390093,
+            "sensibilidad": 0.7058823529411765,
+            "especificidad": 0.7631578947368421,
+            "precision": 0.3076923076923077,
+            "f1": 0.42857142857142855,
+            "roc_auc": 0.7007223942208463,
+            "pr_auc_ap": 0.3278262784010369,
+            "matriz_confusion": [
+              [
+                87,
+                27
+              ],
+              [
+                5,
+                12
+              ]
+            ],
+            "n": 131,
+            "positivos": 17
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.540380607592997,
+              0.8384234582880092
+            ],
+            "pr_auc_ap": [
+              0.1900049080683344,
+              0.5609897208433704
+            ],
+            "sensibilidad": [
+              0.46852941176470586,
+              0.9200320512820511
+            ],
+            "especificidad": [
+              0.6753209459459459,
+              0.8421052631578947
+            ]
+          },
+          "segundos": 2.12
+        },
+        {
+          "id": "arbol_decision",
+          "nombre": "Árbol de decisión",
+          "archivo": "arbol_decision.joblib",
+          "sha256": "6651ee31ea43a2a662213e7b4e7b1b6674604668d9370e2873e3556746f73574",
+          "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+          "parametros": {
+            "modelo__max_depth": 3,
+            "modelo__min_samples_leaf": 10
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__max_depth": 3,
+              "modelo__min_samples_leaf": 10
+            },
+            {
+              "modelo__max_depth": 3,
+              "modelo__min_samples_leaf": 10
+            },
+            {
+              "modelo__max_depth": 3,
+              "modelo__min_samples_leaf": 10
+            }
+          ],
+          "seleccion_ap_interna": 0.22310041379808823,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__max_depth": 3,
+                "modelo__min_samples_leaf": 10
+              },
+              "media_ap": 0.22310041379808823,
+              "desviacion_ap": 0.08254750959964882
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 3,
+                "modelo__min_samples_leaf": 30
+              },
+              "media_ap": 0.1903803803000661,
+              "desviacion_ap": 0.06456572761691051
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 10
+              },
+              "media_ap": 0.22310041379808823,
+              "desviacion_ap": 0.08254750959964882
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 30
+              },
+              "media_ap": 0.1903803803000661,
+              "desviacion_ap": 0.06456572761691051
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.7938689217758985,
+              "desviacion": 0.018691736729915243
+            },
+            "exactitud_balanceada": {
+              "media": 0.712280701754386,
+              "desviacion": 0.05928682543409053
+            },
+            "sensibilidad": {
+              "media": 0.6,
+              "desviacion": 0.14142135623730953
+            },
+            "especificidad": {
+              "media": 0.8245614035087719,
+              "desviacion": 0.03282155602433283
+            },
+            "precision": {
+              "media": 0.3361111111111111,
+              "desviacion": 0.030681558381075728
+            },
+            "f1": {
+              "media": 0.42471988795518206,
+              "desviacion": 0.03911865246060031
+            },
+            "roc_auc": {
+              "media": 0.7744152046783626,
+              "desviacion": 0.07401444840402617
+            },
+            "pr_auc_ap": {
+              "media": 0.2925658806850757,
+              "desviacion": 0.03257432794443637
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.7727272727272727,
+              "exactitud_balanceada": 0.6578947368421053,
+              "sensibilidad": 0.5,
+              "especificidad": 0.8157894736842105,
+              "precision": 0.3,
+              "f1": 0.375,
+              "roc_auc": 0.6798245614035087,
+              "pr_auc_ap": 0.2472089314194577,
+              "matriz_confusion": [
+                [
+                  31,
+                  7
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "n": 44,
+              "positivos": 6
+            },
+            {
+              "exactitud": 0.8181818181818182,
+              "exactitud_balanceada": 0.6842105263157895,
+              "sensibilidad": 0.5,
+              "especificidad": 0.868421052631579,
+              "precision": 0.375,
+              "f1": 0.42857142857142855,
+              "roc_auc": 0.7828947368421053,
+              "pr_auc_ap": 0.30826648841354726,
+              "matriz_confusion": [
+                [
+                  33,
+                  5
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "n": 44,
+              "positivos": 6
+            },
+            {
+              "exactitud": 0.7906976744186046,
+              "exactitud_balanceada": 0.7947368421052632,
+              "sensibilidad": 0.8,
+              "especificidad": 0.7894736842105263,
+              "precision": 0.3333333333333333,
+              "f1": 0.47058823529411764,
+              "roc_auc": 0.8605263157894738,
+              "pr_auc_ap": 0.3222222222222222,
+              "matriz_confusion": [
+                [
+                  30,
+                  8
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "n": 43,
+              "positivos": 5
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.7938931297709924,
+            "exactitud_balanceada": 0.7063983488132095,
+            "sensibilidad": 0.5882352941176471,
+            "especificidad": 0.8245614035087719,
+            "precision": 0.3333333333333333,
+            "f1": 0.425531914893617,
+            "roc_auc": 0.7739938080495355,
+            "pr_auc_ap": 0.293587036168903,
+            "matriz_confusion": [
+              [
+                94,
+                20
+              ],
+              [
+                7,
+                10
+              ]
+            ],
+            "n": 131,
+            "positivos": 17
+          },
+          "prueba": {
+            "exactitud": 0.7938931297709924,
+            "exactitud_balanceada": 0.7063983488132095,
+            "sensibilidad": 0.5882352941176471,
+            "especificidad": 0.8245614035087719,
+            "precision": 0.3333333333333333,
+            "f1": 0.425531914893617,
+            "roc_auc": 0.7739938080495355,
+            "pr_auc_ap": 0.293587036168903,
+            "matriz_confusion": [
+              [
+                94,
+                20
+              ],
+              [
+                7,
+                10
+              ]
+            ],
+            "n": 131,
+            "positivos": 17
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.6485869565217391,
+              0.8899368755599405
+            ],
+            "pr_auc_ap": [
+              0.16950573797701007,
+              0.5121455653562569
+            ],
+            "sensibilidad": [
+              0.36341911764705886,
+              0.8181818181818182
+            ],
+            "especificidad": [
+              0.755322402358143,
+              0.8864855072463768
+            ]
+          },
+          "segundos": 2.28
+        },
+        {
+          "id": "svm",
+          "nombre": "SVM",
+          "archivo": "svm.joblib",
+          "sha256": "fd434fddc1e958f236dc48d25421c01ca99fa42842f1e9d16948a6f1d5378880",
+          "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+          "parametros": {
+            "modelo__C": 0.1
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__C": 1.0
+            },
+            {
+              "modelo__C": 1.0
+            },
+            {
+              "modelo__C": 0.1
+            }
+          ],
+          "seleccion_ap_interna": 0.39493440510107175,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__C": 0.1
+              },
+              "media_ap": 0.39493440510107175,
+              "desviacion_ap": 0.17370680565078847
+            },
+            {
+              "parametros": {
+                "modelo__C": 1.0
+              },
+              "media_ap": 0.3657230264757146,
+              "desviacion_ap": 0.1652113635047339
+            },
+            {
+              "parametros": {
+                "modelo__C": 10.0
+              },
+              "media_ap": 0.3042410734251341,
+              "desviacion_ap": 0.08139281790823351
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.7249823819591262,
+              "desviacion": 0.02142313202019365
+            },
+            "exactitud_balanceada": {
+              "media": 0.62046783625731,
+              "desviacion": 0.0338702020743479
+            },
+            "sensibilidad": {
+              "media": 0.4777777777777777,
+              "desviacion": 0.10999438818457406
+            },
+            "especificidad": {
+              "media": 0.7631578947368421,
+              "desviacion": 0.042973504259354
+            },
+            "precision": {
+              "media": 0.22883597883597884,
+              "desviacion": 0.015311953575119351
+            },
+            "f1": {
+              "media": 0.30526315789473685,
+              "desviacion": 0.028215995513017112
+            },
+            "roc_auc": {
+              "media": 0.7111111111111112,
+              "desviacion": 0.06446556154161717
+            },
+            "pr_auc_ap": {
+              "media": 0.3897437436007498,
+              "desviacion": 0.08810498926076274
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.7272727272727273,
+              "exactitud_balanceada": 0.631578947368421,
+              "sensibilidad": 0.5,
+              "especificidad": 0.7631578947368421,
+              "precision": 0.25,
+              "f1": 0.3333333333333333,
+              "roc_auc": 0.6491228070175439,
+              "pr_auc_ap": 0.26980519480519477,
+              "matriz_confusion": [
+                [
+                  29,
+                  9
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "n": 44,
+              "positivos": 6
+            },
+            {
+              "exactitud": 0.75,
+              "exactitud_balanceada": 0.5745614035087719,
+              "sensibilidad": 0.3333333333333333,
+              "especificidad": 0.8157894736842105,
+              "precision": 0.2222222222222222,
+              "f1": 0.26666666666666666,
+              "roc_auc": 0.6842105263157895,
+              "pr_auc_ap": 0.47894984552086417,
+              "matriz_confusion": [
+                [
+                  31,
+                  7
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "n": 44,
+              "positivos": 6
+            },
+            {
+              "exactitud": 0.6976744186046512,
+              "exactitud_balanceada": 0.6552631578947368,
+              "sensibilidad": 0.6,
+              "especificidad": 0.7105263157894737,
+              "precision": 0.21428571428571427,
+              "f1": 0.3157894736842105,
+              "roc_auc": 0.8,
+              "pr_auc_ap": 0.4204761904761905,
+              "matriz_confusion": [
+                [
+                  27,
+                  11
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "n": 43,
+              "positivos": 5
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.7251908396946565,
+            "exactitud_balanceada": 0.6168730650154799,
+            "sensibilidad": 0.47058823529411764,
+            "especificidad": 0.7631578947368421,
+            "precision": 0.22857142857142856,
+            "f1": 0.3076923076923077,
+            "roc_auc": 0.6609907120743034,
+            "pr_auc_ap": 0.29465717090006877,
+            "matriz_confusion": [
+              [
+                87,
+                27
+              ],
+              [
+                9,
+                8
+              ]
+            ],
+            "n": 131,
+            "positivos": 17
+          },
+          "prueba": {
+            "exactitud": 0.7251908396946565,
+            "exactitud_balanceada": 0.6168730650154799,
+            "sensibilidad": 0.47058823529411764,
+            "especificidad": 0.7631578947368421,
+            "precision": 0.22857142857142856,
+            "f1": 0.3076923076923077,
+            "roc_auc": 0.6609907120743034,
+            "pr_auc_ap": 0.29465717090006877,
+            "matriz_confusion": [
+              [
+                87,
+                27
+              ],
+              [
+                9,
+                8
+              ]
+            ],
+            "n": 131,
+            "positivos": 17
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.5007744565217391,
+              0.8233264462809917
+            ],
+            "pr_auc_ap": [
+              0.14691152217997192,
+              0.5255223119465178
+            ],
+            "sensibilidad": [
+              0.2067857142857143,
+              0.7222222222222222
+            ],
+            "especificidad": [
+              0.6745558608058608,
+              0.8428260869565217
+            ]
+          },
+          "segundos": 2.09
+        },
+        {
+          "id": "random_forest",
+          "nombre": "Random Forest",
+          "archivo": "random_forest.joblib",
+          "sha256": "411a97ebf2f749c46a9593f48214f880ba5cb1ced8539e4cc1489d9ee441045a",
+          "protocolo_sha256": "b2bb335a19c1e68024d31669daa118474169fc2e2f93b1b468ed4e2265a3f0c0",
+          "parametros": {
+            "modelo__max_depth": 6,
+            "modelo__min_samples_leaf": 20
+          },
+          "parametros_pliegues": [
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 20
+            },
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 20
+            },
+            {
+              "modelo__max_depth": 6,
+              "modelo__min_samples_leaf": 5
+            }
+          ],
+          "seleccion_ap_interna": 0.41961664369835283,
+          "grilla_final": [
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 5
+              },
+              "media_ap": 0.39252573954230474,
+              "desviacion_ap": 0.1680856640736491
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": 6,
+                "modelo__min_samples_leaf": 20
+              },
+              "media_ap": 0.41961664369835283,
+              "desviacion_ap": 0.2278405095982358
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": null,
+                "modelo__min_samples_leaf": 5
+              },
+              "media_ap": 0.39252573954230474,
+              "desviacion_ap": 0.1680856640736491
+            },
+            {
+              "parametros": {
+                "modelo__max_depth": null,
+                "modelo__min_samples_leaf": 20
+              },
+              "media_ap": 0.41961664369835283,
+              "desviacion_ap": 0.2278405095982358
+            }
+          ],
+          "validacion_cruzada": {
+            "exactitud": {
+              "media": 0.7561663143058492,
+              "desviacion": 0.05520044575545331
+            },
+            "exactitud_balanceada": {
+              "media": 0.6558479532163743,
+              "desviacion": 0.01689339979608685
+            },
+            "sensibilidad": {
+              "media": 0.5222222222222221,
+              "desviacion": 0.10999438818457405
+            },
+            "especificidad": {
+              "media": 0.7894736842105262,
+              "desviacion": 0.0774715865467355
+            },
+            "precision": {
+              "media": 0.2785714285714286,
+              "desviacion": 0.021028002062685344
+            },
+            "f1": {
+              "media": 0.3573232323232323,
+              "desviacion": 0.017586348834828444
+            },
+            "roc_auc": {
+              "media": 0.7573099415204679,
+              "desviacion": 0.02787379527037665
+            },
+            "pr_auc_ap": {
+              "media": 0.4170473031604966,
+              "desviacion": 0.037369333306659765
+            }
+          },
+          "particiones": [
+            {
+              "exactitud": 0.6818181818181818,
+              "exactitud_balanceada": 0.6754385964912281,
+              "sensibilidad": 0.6666666666666666,
+              "especificidad": 0.6842105263157895,
+              "precision": 0.25,
+              "f1": 0.36363636363636365,
+              "roc_auc": 0.7609649122807018,
+              "pr_auc_ap": 0.36913780663780665,
+              "matriz_confusion": [
+                [
+                  26,
+                  12
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "n": 44,
+              "positivos": 6
+            },
+            {
+              "exactitud": 0.7727272727272727,
+              "exactitud_balanceada": 0.6578947368421053,
+              "sensibilidad": 0.5,
+              "especificidad": 0.8157894736842105,
+              "precision": 0.3,
+              "f1": 0.375,
+              "roc_auc": 0.7214912280701755,
+              "pr_auc_ap": 0.46032071376898964,
+              "matriz_confusion": [
+                [
+                  31,
+                  7
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "n": 44,
+              "positivos": 6
+            },
+            {
+              "exactitud": 0.813953488372093,
+              "exactitud_balanceada": 0.6342105263157896,
+              "sensibilidad": 0.4,
+              "especificidad": 0.868421052631579,
+              "precision": 0.2857142857142857,
+              "f1": 0.3333333333333333,
+              "roc_auc": 0.7894736842105264,
+              "pr_auc_ap": 0.42168338907469344,
+              "matriz_confusion": [
+                [
+                  33,
+                  5
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "n": 43,
+              "positivos": 5
+            }
+          ],
+          "oof_desarrollo": {
+            "exactitud": 0.7557251908396947,
+            "exactitud_balanceada": 0.6594427244582044,
+            "sensibilidad": 0.5294117647058824,
+            "especificidad": 0.7894736842105263,
+            "precision": 0.2727272727272727,
+            "f1": 0.36,
+            "roc_auc": 0.7435500515995872,
+            "pr_auc_ap": 0.3298370411934891,
+            "matriz_confusion": [
+              [
+                90,
+                24
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "n": 131,
+            "positivos": 17
+          },
+          "prueba": {
+            "exactitud": 0.7557251908396947,
+            "exactitud_balanceada": 0.6594427244582044,
+            "sensibilidad": 0.5294117647058824,
+            "especificidad": 0.7894736842105263,
+            "precision": 0.2727272727272727,
+            "f1": 0.36,
+            "roc_auc": 0.7435500515995872,
+            "pr_auc_ap": 0.3298370411934891,
+            "matriz_confusion": [
+              [
+                90,
+                24
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "n": 131,
+            "positivos": 17
+          },
+          "intervalos_95": {
+            "roc_auc": [
+              0.6377384796300726,
+              0.8582206794832672
+            ],
+            "pr_auc_ap": [
+              0.18370286819161874,
+              0.566668776362705
+            ],
+            "sensibilidad": [
+              0.3099759615384616,
+              0.7932142857142854
+            ],
+            "especificidad": [
+              0.7084400161030596,
+              0.8608695652173913
+            ]
+          },
+          "segundos": 24.05
+        }
+      ],
+      "referencia": {
+        "id": "referencia",
+        "nombre": "Referencia mayoritaria",
+        "prueba": {
+          "exactitud": 0.8702290076335878,
+          "exactitud_balanceada": 0.5,
+          "sensibilidad": 0.0,
+          "especificidad": 1.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "pr_auc_ap": 0.1297709923664122,
+          "matriz_confusion": [
+            [
+              114,
+              0
+            ],
+            [
+              17,
+              0
+            ]
+          ],
+          "n": 131,
+          "positivos": 17
+        }
+      }
+    }
+  ],
+  "revisiones": [
+    {
+      "id": "india-completa-v3",
+      "realizada_en": "2026-11-08T21:20:24.586735+00:00",
+      "ejecucion": "correccion-india-v3-20261108212024",
+      "protocolo_sha256": "7eb5585c6938952806944e6c9c956e2f4f70c8cb2e274758ccc9732100bdff1f",
+      "sustituye_sha256": "625b03380187cca9224d448ef7dad4faa3872c4cc81d3cd4f0cc89624f98567b",
+      "motivo": "Atajo por ausencia en perfil anterior; métricas casi perfectas retiradas de la comparación vigente."
+    }
+  ]
+}

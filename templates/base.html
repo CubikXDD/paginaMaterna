@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Materna. Registro y seguimiento de información gestacional.">
+  <title>{% block title %}Materna · Registro de gestantes{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=1.8.1">
+</head>
+<body data-today="{% now 'Y-m-d' %}">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+{% include 'partials/icons.html' %}
+<aside class="sidebar">
+  <a class="brand" href="{% url 'inicio' %}" aria-label="Materna, inicio"><span class="brand-symbol">{% include 'partials/icon.html' with name='heart' %}</span><span>materna<span class="brand-dot">.</span><small>Registro y cuidado gestacional</small></span></a>
+  <div class="sidebar-label">ESPACIO DE TRABAJO</div>
+  <nav aria-label="Navegación principal">
+    <a class="nav-item {% if active == 'inicio' %}active{% endif %}" href="{% url 'inicio' %}" {% if active == 'inicio' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='grid' %} Inicio</a>
+    <a class="nav-item {% if active == 'registro' %}active{% endif %}" href="{% url 'registro' %}" {% if active == 'registro' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='plus' %} Registrar gestante</a>
+    <a class="nav-item {% if active == 'registros' %}active{% endif %}" href="{% url 'listado' %}" {% if active == 'registros' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='folder' %} Registros</a>
+    <a class="nav-item {% if active == 'modelos' %}active{% endif %}" href="{% url 'modelos_ia' %}" {% if active == 'modelos' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='spark' %} Modelos de IA</a>
+  </nav>
+  <div class="sidebar-bottom"><span class="mini-icon">{% include 'partials/icon.html' with name='spark' %}</span><strong>Información que acompaña</strong><p>Datos generales, antecedentes y controles en una ficha organizada.</p><span class="version-label">MATERNA · V1.8</span></div>
+</aside>
+<div class="app-main">
+  <header class="topbar"><span class="topbar-location">Salud materna <span>/</span> {% block breadcrumb %}Inicio{% endblock %}</span><div class="session-actions"><a class="session-user" href="{% url 'cuenta' %}">{{ request.user.get_short_name|default:request.user.username }}<small>Mi cuenta</small></a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-outline-secondary session-logout">Cerrar sesión</button></form></div></header>
+  <main id="contenido" class="content">
+    {% if messages %}<div aria-live="polite">{% for message in messages %}<div class="alert alert-success d-flex align-items-center gap-2">{% include 'partials/icon.html' with name='check' %} {{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+    <footer class="page-footer"><span>Materna · Gestión gestacional</span><span>Registro · Seguimiento · Fichas</span></footer>
+  </main>
+</div>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}" defer></script>
+<script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

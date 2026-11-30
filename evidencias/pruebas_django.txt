@@ -1,0 +1,8 @@
+$ python manage.py check
+System check identified no issues (0 silenced).
+
+$ python manage.py test
+Found 86 test(s).
+System check identified no issues (0 silenced).
+Ran 86 tests in 36.585s
+OK

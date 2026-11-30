@@ -1,0 +1,68 @@
+<section class="form-card ia-results" aria-labelledby="ia-title">
+  <span class="eyebrow">Resultado demostrativo · Modelos de IA</span>
+  <h2 id="ia-title">Clasificación experimental</h2>
+  {% with detalle=registro.ia_detalle %}
+    {% if detalle.estado == 'evaluado' %}
+      <p>Los cuatro modelos de Londres recibieron los mismos datos de esta ficha. GDM es la etiqueta de diabetes gestacional del estudio.</p>
+      <p class="ia-agreement"><strong>{{ ia_con_gdm }} con etiqueta GDM</strong><span aria-hidden="true"> · </span><strong>{{ ia_sin_gdm }} sin etiqueta GDM</strong></p>
+      <p class="d-md-none no-print">Desliza la tabla para ver cómo se calculó cada puntaje.</p>
+      <div class="table-responsive ia-table-wrap" role="region" aria-labelledby="ia-comparacion" tabindex="0">
+        <table class="table ia-comparison">
+          <caption id="ia-comparacion" class="visually-hidden">Comparación de los cuatro modelos para esta ficha</caption>
+          <thead><tr>
+            <th scope="col">Modelo</th>
+            <th scope="col">Clase devuelta</th>
+            <th scope="col">Puntaje y corte</th>
+            <th scope="col">Cómo se obtiene el puntaje</th>
+          </tr></thead>
+          <tbody>
+            {% for modelo in detalle.modelos %}
+              <tr>
+                <th scope="row">{{ modelo.nombre }}</th>
+                <td><span class="status-pill {% if modelo.clase == 1 %}positive{% else %}negative{% endif %}">{{ modelo.etiqueta }}</span></td>
+                {% if modelo.puntaje != None %}
+                  <td>
+                    <strong class="ia-score">{{ modelo.puntaje|floatformat:4 }}</strong>
+                    <small>{% if modelo.puntaje > 0 %}Por encima de 0{% elif modelo.puntaje < 0 %}Por debajo de 0{% else %}En el corte de 0{% endif %}</small>
+                  </td>
+                  <td>
+                    {% if modelo.id == 'regresion_logistica' %}Suma los valores de entrada transformados, cada uno con su peso aprendido, y añade un término base.
+                    {% elif modelo.id == 'arbol_decision' %}Sigue reglas hasta una hoja final y resta la proporción ponderada sin GDM de la proporción con GDM en esa hoja.
+                    {% elif modelo.id == 'svm' %}Calcula un margen que indica a qué lado de la frontera de decisión cae el perfil.
+                    {% elif modelo.id == 'random_forest' %}Promedia los resultados de sus árboles y resta el promedio sin GDM del promedio con GDM.
+                    {% endif %}
+                  </td>
+                {% else %}
+                  <td colspan="2">Esta evaluación guardó solo la clase.</td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if detalle.modelos.0.puntaje != None %}
+        <p>Por encima de 0 el puntaje favorece la etiqueta GDM y por debajo favorece la etiqueta sin GDM. La tabla muestra la clase devuelta por el modelo, también si el puntaje cae justo en el corte. Se redondean las cifras y cada algoritmo usa su propia escala.</p>
+      {% endif %}
+      <p class="ia-version">Versión {{ detalle.version }} · Guardado el {{ registro.ia_evaluada_en|date:'d/m/Y H:i' }}. Editar y guardar vuelve a ejecutar los cuatro modelos.</p>
+      <details class="ia-trace">
+        <summary>Entradas utilizadas y huellas de los modelos</summary>
+        {% if ia_entradas %}
+          <dl class="ia-inputs">
+            {% for label, value in ia_entradas %}<div><dt>{{ label }}</dt><dd>{{ value|floatformat:'-2' }}</dd></div>{% endfor %}
+          </dl>
+        {% endif %}
+        <p>Huella SHA-256 de cada archivo usado al guardar.</p>
+        <ul>
+          {% for modelo in detalle.modelos %}<li>{{ modelo.nombre }} <code>{{ modelo.sha256 }}</code></li>{% endfor %}
+        </ul>
+      </details>
+    {% elif detalle %}
+      <p>{{ detalle.explicacion }}</p>
+      {% if detalle.faltantes %}<ul>{% for campo in detalle.faltantes %}<li>{{ campo }}</li>{% endfor %}</ul>{% endif %}
+    {% else %}
+      <p>Esta ficha todavía no tiene clasificaciones de IA guardadas. Puedes editarla y completar los datos del primer control.</p>
+    {% endif %}
+  {% endwith %}
+  <p class="ia-limit">Comparación académica sin validación clínica. Los puntajes son valores internos de decisión y el diagnóstico médico se registra por separado.</p>
+  <a class="text-link no-print" href="{% url 'modelos_ia' %}">Ver métricas y errores de los cuatro modelos →</a>
+</section>

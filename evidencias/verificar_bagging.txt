@@ -1,0 +1,22 @@
+Modelo de Londres en las fichas: materna-ia-v2-adae6a5c-s42
+SHA-256 verificado: a79e3558db9e354958468f780056b2d97c2ae1d29c31c1bba38c9441e46c2048
+Entrenamiento · candidatos()['random_forest']: bootstrap=True, árboles=200
+RandomForestClassifier | bootstrap=True | árboles=200
+Cada árbol recibió una muestra distinta con 18,856 extracciones con reemplazo.
+Extracciones repetidas por árbol: entre 6,806 y 7,042.
+
+Perfil ficticio 1   [26, 24, 2, 0, 0, 10]
+  Regresión logística    clase 0   puntaje -0.530134
+  Árbol de decisión      clase 0   puntaje -0.436811
+  SVM                    clase 0   puntaje -0.822684
+  Random Forest          clase 0   puntaje -0.272043
+  OK: el promedio de 200 árboles coincide con Random Forest en la ficha.
+
+Perfil ficticio 2   [45, 40, 5, 3, 1, 10]
+  Regresión logística    clase 1   puntaje +1.822218
+  Árbol de decisión      clase 1   puntaje +0.548834
+  SVM                    clase 1   puntaje +0.725546
+  Random Forest          clase 1   puntaje +0.394757
+  OK: el promedio de 200 árboles coincide con Random Forest en la ficha.
+
+OK: bagging e inferencia de los cuatro modelos verificados con datos ficticios.

@@ -1,0 +1,6 @@
+<div class="col-md-6 field-group">
+  <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}{% if field.field.required %} <span class="required-star" aria-label="obligatorio">*</span>{% endif %}</label>
+  {% if unit %}<div class="input-group">{{ field }}<span class="input-group-text">{{ unit }}</span></div>{% else %}{{ field }}{% endif %}
+  <div id="{{ field.id_for_label }}_help" class="form-text">{% if field.help_text %}{{ field.help_text }}{% endif %}</div>
+  {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+</div>

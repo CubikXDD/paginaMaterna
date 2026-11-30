@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+.django-secret
+.env
+entregables/
+.qa/
+experimentos_ia/
+wheelhouse/
+datos/*
+!datos/README.md

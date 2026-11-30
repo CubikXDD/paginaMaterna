@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Acceso{% endblock %} · Materna</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=1.8">
+</head>
+<body class="login-page">
+<a class="skip-link" href="#formulario-acceso">Saltar al formulario</a>
+{% include 'partials/icons.html' %}
+<main class="login-shell">
+  <section class="login-intro" aria-label="Materna">
+    <a class="brand" href="{% url 'login' %}"><span class="brand-symbol">{% include 'partials/icon.html' with name='heart' %}</span><span>materna<span class="brand-dot">.</span><small>Registro y cuidado gestacional</small></span></a>
+    <div class="login-intro-copy"><span class="eyebrow">UN ESPACIO PARA TU EQUIPO</span><h1>La información,<br>en buenas manos.</h1><p>Organiza las fichas, consulta las evaluaciones y explora los modelos de IA desde un mismo lugar.</p><div class="login-tags"><span>Registro</span><span>Laboratorio</span><span>Modelos de IA</span></div></div>
+    <p class="login-version">MATERNA · V1.8</p>
+  </section>
+  <section class="login-panel" aria-labelledby="login-title"><div class="login-card">{% block formulario %}{% endblock %}</div></section>
+</main>
+<script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends 'registration/base_acceso.html' %}
+{% block title %}Crear cuenta{% endblock %}
+{% block formulario %}
+<span class="eyebrow">ÚNETE AL ESPACIO DE TRABAJO</span><h2 id="login-title">Crear cuenta</h2><p class="login-description">Crea tu acceso al equipo del proyecto. Las cuentas comparten las herramientas y fichas de este equipo.</p>
+<form method="post" id="formulario-acceso" class="login-form" novalidate>{% csrf_token %}
+{% include 'registration/campos.html' %}
+<button type="submit" class="btn btn-primary w-100">Crear cuenta y entrar {% include 'partials/icon.html' with name='arrow' %}</button>
+</form>
+<p class="auth-switch">¿Ya tienes cuenta? <a href="{% url 'login' %}">Iniciar sesión</a></p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Mi cuenta · Materna{% endblock %}
+{% block breadcrumb %}Mi cuenta{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">TU ACCESO AL EQUIPO</span><h1>Mi cuenta</h1><p>Actualiza el nombre con el que apareces en la página.</p></div></div>
+<section class="form-card account-card"><p class="account-username">Usuario: <strong>{{ request.user.username }}</strong></p>
+<form method="post" class="login-form" novalidate>{% csrf_token %}{% include 'registration/campos.html' %}<button type="submit" class="btn btn-primary">Guardar nombre</button></form>
+<div class="account-password"><h2 class="h5">Contraseña</h2><p>Para cambiarla, confirma primero tu contraseña actual.</p><a class="btn btn-outline-secondary" href="{% url 'cambiar_clave' %}">Cambiar contraseña</a></div>
+</section>
+{% endblock %}

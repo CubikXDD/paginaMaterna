@@ -135,6 +135,7 @@
             <div class="table-responsive" tabindex="0" role="region" aria-label="Clasificaciones de los cuatro modelos">
               <table class="table materna-table"><thead><tr><th scope="col">Modelo</th><th scope="col">Etiqueta del estudio</th><th scope="col">Puntaje (corte 0)</th></tr></thead><tbody id="ia-predicciones"></tbody></table>
             </div>
+            <p class="muted">Random Forest aplica bagging. Su resultado combina las salidas de los árboles entrenados con muestreo con reemplazo.</p>
             <details><summary>Entradas y versión de los modelos</summary><dl id="ia-entradas" class="case-facts"></dl><p id="ia-version" class="muted"></p><ul id="ia-huellas" class="model-hashes"></ul></details>
           </div>
           <p class="result-limite">Clasificaciones experimentales sin validación clínica. Los puntajes son márgenes internos de cada modelo.</p>
@@ -153,6 +154,11 @@
         <p>Regresión logística, árbol de decisión, SVM y Random Forest, evaluados en tres cohortes independientes.</p>
       </div>
       <p class="notice">Solo los cuatro modelos de Londres se aplican a las fichas. Las métricas describen experimentos y carecen de validación clínica para esta aplicación.</p>
+      <article class="card-panel">
+        <h2>Bagging en Random Forest</h2>
+        <p>El bosque de Londres tiene 200 árboles. Cada árbol recibió una muestra con reemplazo y la clasificación del bosque combina las salidas de esos árboles.</p>
+        <a href="https://github.com/CubikXDD/paginaMaterna/tree/main/evidencias">Ver código de verificación y capturas</a>
+      </article>
       <div id="informes-modelos"></div>
     </section>
   </main>

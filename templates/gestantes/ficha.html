@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ registro.numero_paciente }} · Ficha · Materna{% endblock %}
+{% block breadcrumb %}Ficha de la gestante{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">FICHA GUARDADA · {{ registro.numero_paciente }}</span><h1>Un registro, toda la información.</h1><p>Registrado el {{ registro.creado_en|date:'d/m/Y' }} a las {{ registro.creado_en|date:'H:i' }}</p></div><div class="heading-actions no-print"><button class="btn btn-outline-secondary" type="button" data-print>{% include 'partials/icon.html' with name='print' %} Imprimir</button><a class="btn btn-primary" href="{% url 'editar' registro.pk %}">{% include 'partials/icon.html' with name='edit' %} Editar ficha</a></div></div>
+{% if registro.evaluacion_estado %}
+<section class="result-card {% if registro.evaluacion_estado == 'positivo' or registro.evaluacion_estado == 'revision' %}result-positive{% elif registro.evaluacion_estado == 'negativo' %}result-negative{% else %}result-pending{% endif %}">
+  <div class="result-symbol">{% include 'partials/icon.html' with name='spark' %}</div>
+  <div class="result-copy">
+    <span class="eyebrow">Resultado demostrativo · Orientación por criterios</span>
+    <h2>{{ registro.evaluacion_detalle.titulo }}</h2>
+    <p>{{ registro.evaluacion_detalle.explicacion }}</p>
+    {% if registro.evaluacion_detalle.hallazgos %}<ul class="result-reasons">{% for item in registro.evaluacion_detalle.hallazgos %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+    {% if registro.evaluacion_detalle.faltantes %}<div class="result-next"><strong>Para completar la comparación</strong><ul class="result-reasons">{% for item in registro.evaluacion_detalle.faltantes %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endif %}
+    <p class="result-limits">Comparación educativa sin validación clínica de la aplicación. No estima una probabilidad personal ni emite un diagnóstico.{% if registro.diabetes_gestacional_confirmada %} No revoca el diagnóstico clínico registrado en esta ficha.{% endif %}</p>
+    <div class="result-sources">Referencias: {% for fuente in registro.evaluacion_detalle.fuentes %}<a href="{{ fuente.url }}" target="_blank" rel="noopener noreferrer">{{ fuente.nombre }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</div>
+  </div>
+</section>
+{% elif registro.resultado_simulado %}
+<section class="result-card result-pending"><div class="result-symbol">{% include 'partials/icon.html' with name='clock' %}</div><div class="result-copy"><span class="eyebrow">Resultado demostrativo anterior</span><h2>Ejemplo previo: {{ registro.get_resultado_simulado_display|lower }}</h2><p>Ejemplo ficticio asignado por el número de ficha, sin utilizar mediciones y sin validez clínica. Edita esta ficha para registrar la prueba de glucosa y obtener la nueva comparación por criterios.</p></div></section>
+{% else %}
+<section class="result-card result-pending"><div class="result-symbol">{% include 'partials/icon.html' with name='clock' %}</div><div class="result-copy"><span class="eyebrow">ESTADO DEL REGISTRO</span><h2>Sin comparación guardada</h2><p>Edita la ficha y registra los datos del laboratorio para obtener la comparación orientativa.</p></div></section>
+{% endif %}
+
+{% include 'partials/resultado_ia.html' %}
+<div class="detail-grid">{% for title, items in groups %}<section class="detail-card"><h2>{{ title }}</h2><dl>{% for label, value in items %}<div class="detail-row"><dt>{{ label }}</dt><dd {% if value == 'No registrado' %}class="missing-value"{% endif %}>{{ value }}</dd></div>{% endfor %}</dl></section>{% endfor %}</div>
+{% if datos_anteriores %}<details class="form-card mt-4"><summary>Información conservada de versiones anteriores</summary><p class="form-text mt-3">Estos datos se registraron antes de simplificar la ficha. Se conservan como historial y no intervienen en las evaluaciones actuales.</p><dl>{% for label, value in datos_anteriores %}<div class="detail-row"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl></details>{% endif %}
+<div class="record-bottom no-print"><a class="text-link" href="{% url 'listado' %}">← Volver a los registros</a><a class="btn btn-primary" href="{% url 'registro' %}">Registrar otra gestante {% include 'partials/icon.html' with name='plus' %}</a></div>
+{% endblock %}
